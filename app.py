@@ -87,7 +87,7 @@ if not st.session_state.logged_in:
             st.subheader("Pendaftaran Akun Warga RT 04")
             
         with st.form("form_registrasi"):
-            reg_nama = st.text_input("Nama Lengkap Sesuai KTP", placeholder="Contoh: Geraldi Pratama")
+            reg_nama = st.text_input("Nama Lengkap Sesuai KTP", placeholder="Contoh: Arya Bimo Sulistyo")
             reg_rumah = st.text_input("Alamat / Nomor Rumah", placeholder="Contoh: Gang Melati No. 08")
             reg_wa = st.text_input("Nomor WhatsApp Aktif", placeholder="Contoh: 081298765432")
             reg_status = st.selectbox("Peran di Lingkungan", [
