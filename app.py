@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
 
-# Pengaturan Halaman (Default sidebar collapsed agar tampil mini-rail dulu seperti referensi)
+# Pengaturan Halaman
 st.set_page_config(
     page_title="WargaSigap - Portal RT 04 / RW 02",
     page_icon="https://img.icons8.com/fluency/48/neighborhood.png",
@@ -10,11 +10,11 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# CSS KUSTOM: SEAMLESS FRAME, COLLAPSED MINI-RAIL & SMOOTH V10 ANIMATIONS
+# CSS KUSTOM: SEAMLESS FRAME, CLICKABLE MINI-RAIL & SMOOTH V10 ANIMATIONS
 # ==============================================================================
 st.markdown("""
 <style>
-/* 1. ANIMASI SMOOTH TRANSITION & SHIMMER SEPERTI DI VIDEO */
+/* 1. ANIMASI SMOOTH TRANSITION */
 @keyframes pageContentEnter {
     0% {
         opacity: 0;
@@ -49,7 +49,7 @@ st.markdown("""
     100% { transform: scaleY(1); transform-origin: bottom; }
 }
 
-/* 2. SHELL LUAR HIJAU TUA HUTAN (MENYAMBUNGKAN SIDEBAR & KANVAS UTAMA) */
+/* 2. SHELL LUAR HIJAU TUA HUTAN */
 [data-testid="stAppViewContainer"] {
     background: linear-gradient(160deg, #194839 0%, #113227 100%) !important;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -59,7 +59,7 @@ st.markdown("""
     background: transparent !important;
 }
 
-/* KANVAS KONTEN PUTIH MELENGKUNG DI DALAM SHELL HIJAU (SAMBUNGAN HALUS) */
+/* KANVAS KONTEN PUTIH MELENGKUNG DI DALAM SHELL HIJAU */
 [data-testid="stMainBlockContainer"] {
     background-color: #f7faf9 !important;
     border-radius: 26px !important;
@@ -71,7 +71,7 @@ st.markdown("""
     animation: pageContentEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* 3. STYLING SIDEBAR SAAT TERBUKA (TULISAN JELAS & KONTRAS TINGGI) */
+/* 3. STYLING SIDEBAR SAAT TERBUKA */
 [data-testid="stSidebar"] {
     background: transparent !important;
     border-right: none !important;
@@ -97,14 +97,13 @@ st.markdown("""
     color: #ffffff !important;
     font-weight: 600 !important;
     font-size: 13.5px !important;
-    opacity: 1 !important;
 }
 [data-testid="stSidebar"] button[kind="secondary"]:hover {
     background: rgba(255, 255, 255, 0.18) !important;
     transform: translateX(4px);
 }
 
-/* Tombol Menu AKTIF di Sidebar (Kapsul Putih + Teks Hijau Tua Pekat Sangat Jelas) */
+/* Tombol Menu AKTIF di Sidebar */
 [data-testid="stSidebar"] button[kind="primary"] {
     width: 100% !important;
     background: #ffffff !important;
@@ -121,10 +120,9 @@ st.markdown("""
     color: #143d30 !important;
     font-weight: 800 !important;
     font-size: 13.5px !important;
-    opacity: 1 !important;
 }
 
-/* Tombol Buka/Tutup Sidebar Bawaan Streamlit */
+/* Tombol Buka/Tutup Sidebar Bawaan Streamlit (>>) */
 [data-testid="stSidebarCollapsedControl"] {
     background-color: #ffffff !important;
     color: #143d30 !important;
@@ -134,43 +132,34 @@ st.markdown("""
     box-shadow: 0 4px 12px rgba(0,0,0,0.25) !important;
 }
 
-/* 4. MINI ICON RAIL KIRI (TAMPIL SAAT SIDEBAR SEBELUM DIBUKA SEPERTI SCREENSHOT) */
-.mini-rail-box {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 22px;
-    padding: 12px 6px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    margin-top: 42px;
+/* 4. STYLING MINI-RAIL KIRI (TOMBOL INTERAKTIF BULAT) */
+div[data-testid="column"]:nth-of-type(1) button {
+    width: 44px !important;
+    height: 44px !important;
+    border-radius: 50% !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto 6px auto !important;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
-.rail-dot-active {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-    transition: transform 0.25s ease;
+
+/* Tombol Mini-Rail Aktif (Putih Menyala) */
+div[data-testid="column"]:nth-of-type(1) button[kind="primary"] {
+    background-color: #ffffff !important;
+    border: 2px solid #1b4d3e !important;
+    box-shadow: 0 4px 14px rgba(27, 77, 62, 0.28) !important;
+    transform: scale(1.08);
 }
-.rail-dot-idle {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0.85;
-    transition: all 0.25s ease;
+
+/* Tombol Mini-Rail Tidak Aktif */
+div[data-testid="column"]:nth-of-type(1) button[kind="secondary"] {
+    background-color: #eaf0ed !important;
+    border: 1px solid #d2dfda !important;
 }
-.rail-dot-idle:hover {
-    background: rgba(255, 255, 255, 0.2);
-    opacity: 1;
+div[data-testid="column"]:nth-of-type(1) button[kind="secondary"]:hover {
+    background-color: #d5e4de !important;
     transform: scale(1.08);
 }
 
@@ -307,8 +296,8 @@ st.markdown("""
     margin-right: 6px;
 }
 
-/* Tombol di dalam Kanvas Putih */
-[data-testid="stMainBlockContainer"] button[kind="primary"] {
+/* Tombol di dalam Kanvas Putih Utama */
+div[data-testid="column"]:nth-of-type(2) button[kind="primary"] {
     background-color: #1b4d3e !important;
     color: #ffffff !important;
     border-radius: 10px !important;
@@ -316,12 +305,12 @@ st.markdown("""
     font-weight: 600 !important;
     transition: all 0.25s ease !important;
 }
-[data-testid="stMainBlockContainer"] button[kind="primary"]:hover {
+div[data-testid="column"]:nth-of-type(2) button[kind="primary"]:hover {
     background-color: #12352a !important;
     transform: translateY(-2px);
     box-shadow: 0 6px 14px rgba(27, 77, 62, 0.25);
 }
-[data-testid="stMainBlockContainer"] button[kind="secondary"] {
+div[data-testid="column"]:nth-of-type(2) button[kind="secondary"] {
     background-color: #ffffff !important;
     color: #143d30 !important;
     border: 1px solid #d5e0dc !important;
@@ -329,7 +318,7 @@ st.markdown("""
     font-weight: 600 !important;
     transition: all 0.25s ease !important;
 }
-[data-testid="stMainBlockContainer"] button[kind="secondary"]:hover {
+div[data-testid="column"]:nth-of-type(2) button[kind="secondary"]:hover {
     border-color: #1b4d3e !important;
     background-color: #f0f6f4 !important;
     transform: translateY(-2px);
@@ -410,7 +399,7 @@ if not st.session_state.logged_in:
             st.markdown('</div>', unsafe_allow_html=True)
 
 # ==============================================================================
-# HALAMAN 2: WORKSPACE UTAMA (SEAMLESS FRAME + COLLAPSED MINI-RAIL + SMOOTH V10)
+# HALAMAN 2: WORKSPACE UTAMA (CLICKABLE MINI-RAIL + FULL SIDEBAR + SMOOTH V10)
 # ==============================================================================
 else:
     user = st.session_state.user_data
@@ -424,7 +413,7 @@ else:
         ("Kas & Iuran", "Kas & Iuran Warga", "https://img.icons8.com/fluency/48/money-bag.png")
     ]
 
-    # --- SIDEBAR LENGKAP (SAAT DIBUKA) ---
+    # --- SIDEBAR LENGKAP (SAAT TOMBOL >> DIKLIK) ---
     with st.sidebar:
         st.markdown("""
             <div style="display:flex; align-items:center; gap:10px; padding:4px 4px 18px 4px;">
@@ -480,27 +469,40 @@ else:
                 st.session_state.user_data = {}
                 st.rerun()
 
-    # --- MINI ICON RAIL KIRI (TERLIHAT SAAT SIDEBAR SEBELUM DIBUKA SEPERTI SCREENSHOT) ---
-    col_rail, col_canvas = st.columns([0.055, 0.945])
+    # --- LAYOUT UTAMA: MINI-RAIL INTERAKTIF (KIRI) + KANVAS KONTEN (KANAN) ---
+    col_rail, col_canvas = st.columns([0.065, 0.935])
 
     with col_rail:
-        rail_icons_html = ""
-        for key_name, _, icon_url in nav_options:
-            cls_dot = "rail-dot-active" if active == key_name else "rail-dot-idle"
-            rail_icons_html += f'<div class="{cls_dot}" title="{key_name}"><img src="{icon_url}" width="20"></div>'
+        st.markdown("""
+            <div style="text-align:center; margin-top:26px; margin-bottom:14px;">
+                <img src="https://img.icons8.com/fluency/96/neighborhood.png" width="32">
+            </div>
+        """, unsafe_allow_html=True)
 
+        # Tombol-tombol Mini-Rail yang BISA DIKLIK langsung!
+        rail_buttons = [
+            ("Dashboard", ":material/bar_chart:", "Dashboard Utama"),
+            ("Gotong Royong", ":material/handshake:", "Jadwal & Peran Bakti"),
+            ("Lapor Masalah", ":material/campaign:", "Lapor Lingkungan"),
+            ("Usulan Warga", ":material/lightbulb:", "Usulan Musyawarah"),
+            ("Kas & Iuran", ":material/account_balance_wallet:", "Kas & Iuran Warga")
+        ]
+
+        for key_name, mat_icon, tip_text in rail_buttons:
+            r_type = "primary" if active == key_name else "secondary"
+            if st.button("", icon=mat_icon, key=f"rail_btn_{key_name}", type=r_type, help=tip_text):
+                st.session_state.active_menu = key_name
+                st.rerun()
+
+        # Indikator 76% & Lencana Inisial di Bawah Mini-Rail
         inisial = "".join([w[0] for w in user['nama'].split()[:2]]).upper()
         st.markdown(f"""
-            <div class="mini-rail-box">
-                <img src="https://img.icons8.com/fluency/96/neighborhood.png" width="28" style="margin-bottom:4px;">
-                {rail_icons_html}
-                <div style="margin-top:16px; text-align:center;">
-                    <div style="font-size:10px; font-weight:800; color:#4ade80;">76%</div>
-                    <div style="width:26px; height:4px; background:rgba(255,255,255,0.2); border-radius:4px; margin:3px auto;">
-                        <div style="width:76%; height:100%; background:#4ade80; border-radius:4px;"></div>
-                    </div>
+            <div style="margin-top:24px; text-align:center;">
+                <div style="font-size:10px; font-weight:800; color:#1b4d3e;">76%</div>
+                <div style="width:28px; height:4px; background:#dce5e1; border-radius:4px; margin:3px auto 14px auto;">
+                    <div style="width:76%; height:100%; background:#1b4d3e; border-radius:4px;"></div>
                 </div>
-                <div style="width:34px; height:34px; border-radius:50%; background:#f4a261; color:#143d30; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center; margin-top:8px; border:2px solid #ffffff;">
+                <div style="width:36px; height:36px; border-radius:50%; background:#1b4d3e; color:#ffffff; font-weight:800; font-size:12px; display:flex; align-items:center; justify-content:center; margin:0 auto; box-shadow:0 4px 10px rgba(27,77,62,0.25);">
                     {inisial}
                 </div>
             </div>
