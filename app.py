@@ -9,31 +9,68 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# CSS KUSTOM: DEEP FOREST GREEN SIDEBAR & CLEAN WHITE WORKSPACE (STYLE V10)
+# CSS KUSTOM: SMOOTH V10 ANIMATIONS, DEEP FOREST GREEN SIDEBAR & CLEAN WHITE UI
 # ==============================================================================
 st.markdown("""
 <style>
+/* Keyframes Animasi Smooth seperti di Video */
+@keyframes smoothFadeSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes drawLine {
+    0% {
+        stroke-dashoffset: 600;
+    }
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes barGrow {
+    0% {
+        transform: scaleY(0);
+        transform-origin: bottom;
+    }
+    100% {
+        transform: scaleY(1);
+        transform-origin: bottom;
+    }
+}
+
 /* Area Utama Putih Bersih / Soft Off-White */
 [data-testid="stAppViewContainer"] {
-    background-color: #f6f8f7;
+    background-color: #f4f7f6;
     color: #1a2421;
-    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 [data-testid="stHeader"] {
     background: rgba(0,0,0,0);
 }
 
+/* Container Konten dengan Transisi Halus saat Pindah Halaman */
+[data-testid="stMainBlockContainer"] {
+    animation: smoothFadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 /* Sidebar Hijau Tua Hutan (Deep Forest Green) */
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #1b4d3e 0%, #12352a 100%) !important;
+    background: linear-gradient(180deg, #1b4d3e 0%, #113227 100%) !important;
     border-right: none;
 }
 [data-testid="stSidebar"] * {
     color: #e8f1ee !important;
 }
 
-/* Tombol Menu di Sidebar */
+/* Tombol Menu di Sidebar dengan Transisi Smooth */
 [data-testid="stSidebar"] .stButton>button {
     width: 100%;
     text-align: left !important;
@@ -45,56 +82,83 @@ st.markdown("""
     padding: 10px 14px !important;
     font-weight: 500 !important;
     margin-bottom: 2px;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 [data-testid="stSidebar"] .stButton>button:hover {
-    background: rgba(255, 255, 255, 0.1) !important;
+    background: rgba(255, 255, 255, 0.12) !important;
     color: #ffffff !important;
+    transform: translateX(4px);
 }
 /* Menu Sidebar yang Sedang Aktif */
 [data-testid="stSidebar"] .stButton>button[kind="primary"] {
     background: #ffffff !important;
     color: #164234 !important;
     font-weight: 700 !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18) !important;
+    transform: translateX(2px);
 }
 
 /* Top Bar Header Putih */
 .v10-topbar {
     background: #ffffff;
     border-radius: 16px;
-    border: 1px solid #e6ece9;
+    border: 1px solid #e4ebe8;
     padding: 10px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(18, 53, 42, 0.03);
 }
 
-/* Kartu Putih Bersih V10 */
+/* Kartu Putih Bersih V10 + Smooth Hover Lift */
 .v10-card {
     background: #ffffff;
     border-radius: 16px;
-    border: 1px solid #e5ebe8;
+    border: 1px solid #e4ebe8;
     padding: 18px 20px;
-    box-shadow: 0 2px 8px rgba(18, 53, 42, 0.03);
+    box-shadow: 0 2px 10px rgba(18, 53, 42, 0.03);
     margin-bottom: 14px;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+    animation: smoothFadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.v10-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(27, 77, 62, 0.09);
+    border-color: #c5dad2;
 }
 
 /* Kartu Hijau Gelap */
 .v10-green-card {
-    background: linear-gradient(135deg, #1b4d3e 0%, #12352a 100%);
+    background: linear-gradient(135deg, #1b4d3e 0%, #113227 100%);
     border-radius: 16px;
     padding: 20px;
     color: #ffffff;
-    box-shadow: 0 6px 18px rgba(18, 53, 42, 0.18);
+    box-shadow: 0 8px 22px rgba(18, 53, 42, 0.2);
     margin-bottom: 14px;
+    transition: transform 0.28s ease;
+}
+.v10-green-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Animasi Garis Grafik SVG */
+.spark-anim {
+    stroke-dasharray: 600;
+    stroke-dashoffset: 0;
+    animation: drawLine 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Animasi Batang Grafik */
+.bar-anim {
+    animation: barGrow 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Badge Status */
 .badge-up {
     background: #e6f4ea;
     color: #137333;
-    padding: 2px 8px;
+    padding: 3px 9px;
     border-radius: 12px;
     font-size: 11px;
     font-weight: 700;
@@ -102,7 +166,7 @@ st.markdown("""
 .badge-warn {
     background: #fef7e0;
     color: #b06000;
-    padding: 2px 8px;
+    padding: 3px 9px;
     border-radius: 12px;
     font-size: 11px;
     font-weight: 700;
@@ -110,7 +174,7 @@ st.markdown("""
 .badge-high {
     background: #fce8e6;
     color: #c5221f;
-    padding: 2px 10px;
+    padding: 3px 10px;
     border-radius: 12px;
     font-size: 11px;
     font-weight: 700;
@@ -155,6 +219,10 @@ st.markdown("""
     align-items: center;
     justify-content: center;
     margin: auto;
+    transition: transform 0.3s ease;
+}
+.donut-v10:hover {
+    transform: scale(1.04);
 }
 .donut-v10-inner {
     width: 82px;
@@ -167,7 +235,7 @@ st.markdown("""
     justify-content: center;
 }
 
-/* Dot Legenda Warna CSS (Pengganti emotikon lingkaran) */
+/* Dot Legenda Warna CSS */
 .legend-dot {
     display: inline-block;
     width: 10px;
@@ -183,9 +251,12 @@ st.markdown("""
     border-radius: 10px !important;
     border: none !important;
     font-weight: 600 !important;
+    transition: all 0.25s ease !important;
 }
 .stButton>button[kind="primary"]:hover {
     background-color: #12352a !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(27, 77, 62, 0.25);
 }
 .stButton>button[kind="secondary"] {
     background-color: #ffffff !important;
@@ -193,6 +264,12 @@ st.markdown("""
     border: 1px solid #dce3e0 !important;
     border-radius: 10px !important;
     font-weight: 600 !important;
+    transition: all 0.25s ease !important;
+}
+.stButton>button[kind="secondary"]:hover {
+    border-color: #1b4d3e !important;
+    color: #1b4d3e !important;
+    transform: translateY(-2px);
 }
 </style>
 """, unsafe_allow_html=True)
@@ -270,7 +347,7 @@ if not st.session_state.logged_in:
             st.markdown('</div>', unsafe_allow_html=True)
 
 # ==============================================================================
-# HALAMAN 2: WORKSPACE UTAMA (CRM V10 STYLE — FULL ICON IMAGES)
+# HALAMAN 2: WORKSPACE UTAMA (SMOOTH V10 STYLE)
 # ==============================================================================
 else:
     user = st.session_state.user_data
@@ -380,13 +457,13 @@ else:
         k1, k2, k3, k4 = st.columns(4)
         with k1:
             st.markdown("""
-                <div class="v10-card">
+                <div class="v10-card" style="animation-delay: 0.05s;">
                     <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:#5c6f68; font-weight:600;">
                         <img src="https://img.icons8.com/fluency/48/money-bag.png" width="20"> Saldo Kas RT 04
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:flex-end; margin:6px 0;">
                         <span style="font-size:24px; font-weight:800; color:#122620;">Rp 4,89 Jt</span>
-                        <svg width="70" height="28"><path d="M2 24 Q 18 20, 35 12 T 68 4" fill="none" stroke="#1b4d3e" stroke-width="2.5"/></svg>
+                        <svg width="70" height="28"><path class="spark-anim" d="M2 24 Q 18 20, 35 12 T 68 4" fill="none" stroke="#1b4d3e" stroke-width="2.5"/></svg>
                     </div>
                     <span class="badge-up">+12.4%</span> <span style="font-size:11px; color:#7a8c86;">dari bulan lalu</span>
                 </div>
@@ -394,13 +471,13 @@ else:
 
         with k2:
             st.markdown("""
-                <div class="v10-card">
+                <div class="v10-card" style="animation-delay: 0.1s;">
                     <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:#5c6f68; font-weight:600;">
                         <img src="https://img.icons8.com/fluency/48/handshake.png" width="20"> Partisipasi Bakti
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:flex-end; margin:6px 0;">
                         <span style="font-size:24px; font-weight:800; color:#122620;">76%</span>
-                        <svg width="70" height="28"><path d="M2 22 Q 22 14, 38 16 T 68 5" fill="none" stroke="#1b4d3e" stroke-width="2.5"/></svg>
+                        <svg width="70" height="28"><path class="spark-anim" d="M2 22 Q 22 14, 38 16 T 68 5" fill="none" stroke="#1b4d3e" stroke-width="2.5"/></svg>
                     </div>
                     <span class="badge-up">+8.2%</span> <span style="font-size:11px; color:#7a8c86;">tenaga, konsumsi & alat</span>
                 </div>
@@ -408,13 +485,13 @@ else:
 
         with k3:
             st.markdown("""
-                <div class="v10-card">
+                <div class="v10-card" style="animation-delay: 0.15s;">
                     <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:#5c6f68; font-weight:600;">
                         <img src="https://img.icons8.com/fluency/48/ok.png" width="20"> Laporan Selesai
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:flex-end; margin:6px 0;">
                         <span style="font-size:24px; font-weight:800; color:#122620;">85.0%</span>
-                        <svg width="70" height="28"><path d="M2 20 Q 20 25, 40 12 T 68 6" fill="none" stroke="#1b4d3e" stroke-width="2.5"/></svg>
+                        <svg width="70" height="28"><path class="spark-anim" d="M2 20 Q 20 25, 40 12 T 68 6" fill="none" stroke="#1b4d3e" stroke-width="2.5"/></svg>
                     </div>
                     <span class="badge-up">+3.1 pts</span> <span style="font-size:11px; color:#7a8c86;">respon cepat pengurus</span>
                 </div>
@@ -422,13 +499,13 @@ else:
 
         with k4:
             st.markdown("""
-                <div class="v10-card">
+                <div class="v10-card" style="animation-delay: 0.2s;">
                     <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:#5c6f68; font-weight:600;">
                         <img src="https://img.icons8.com/fluency/48/conference-call.png" width="20"> Warga Terdaftar
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:flex-end; margin:6px 0;">
                         <span style="font-size:24px; font-weight:800; color:#122620;">64 KK</span>
-                        <svg width="70" height="28"><path d="M2 25 Q 25 18, 45 10 T 68 4" fill="none" stroke="#1b4d3e" stroke-width="2.5"/></svg>
+                        <svg width="70" height="28"><path class="spark-anim" d="M2 25 Q 25 18, 45 10 T 68 4" fill="none" stroke="#1b4d3e" stroke-width="2.5"/></svg>
                     </div>
                     <span class="badge-up">+4 KK</span> <span style="font-size:11px; color:#7a8c86;">termasuk data papan fisik</span>
                 </div>
@@ -438,7 +515,7 @@ else:
         a1, a2, a3, a4 = st.columns(4)
         with a1:
             st.markdown("""
-                <div class="v10-card" style="padding:14px;">
+                <div class="v10-card" style="padding:14px; animation-delay: 0.22s;">
                     <div style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#122620;">
                         <img src="https://img.icons8.com/fluency/48/broom.png" width="22"> Kerja Bakti Minggu
                     </div>
@@ -451,7 +528,7 @@ else:
 
         with a2:
             st.markdown("""
-                <div class="v10-card" style="padding:14px;">
+                <div class="v10-card" style="padding:14px; animation-delay: 0.25s;">
                     <div style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#122620;">
                         <img src="https://img.icons8.com/fluency/48/idea.png" width="22"> 2 Usulan Musyawarah
                     </div>
@@ -464,7 +541,7 @@ else:
 
         with a3:
             st.markdown("""
-                <div class="v10-card" style="padding:14px;">
+                <div class="v10-card" style="padding:14px; animation-delay: 0.28s;">
                     <div style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#122620;">
                         <img src="https://img.icons8.com/fluency/48/siren.png" width="22"> 1 Laporan Menunggu
                     </div>
@@ -477,7 +554,7 @@ else:
 
         with a4:
             st.markdown("""
-                <div class="v10-card" style="padding:14px;">
+                <div class="v10-card" style="padding:14px; animation-delay: 0.31s;">
                     <div style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#b06000;">
                         <img src="https://img.icons8.com/fluency/48/qr-code.png" width="22"> Iuran Des: Belum Lunas
                     </div>
@@ -492,7 +569,7 @@ else:
         g_left, g_right = st.columns([1.85, 1])
         with g_left:
             st.markdown("""
-                <div class="v10-card">
+                <div class="v10-card" style="animation-delay: 0.35s;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                         <div>
                             <div style="font-weight:700; font-size:15px; color:#122620;">Kas Masuk vs Target Iuran Bulanan</div>
@@ -511,7 +588,7 @@ else:
                         <line x1="0" y1="65" x2="500" y2="65" stroke="#edf2f0" stroke-width="1"/>
                         <line x1="0" y1="100" x2="500" y2="100" stroke="#edf2f0" stroke-width="1"/>
                         <path d="M 10 105 C 90 95, 160 85, 240 60 C 320 35, 400 28, 490 15 L 490 115 L 10 115 Z" fill="url(#gradGreen)"/>
-                        <path d="M 10 105 C 90 95, 160 85, 240 60 C 320 35, 400 28, 490 15" fill="none" stroke="#1b4d3e" stroke-width="3"/>
+                        <path class="spark-anim" d="M 10 105 C 90 95, 160 85, 240 60 C 320 35, 400 28, 490 15" fill="none" stroke="#1b4d3e" stroke-width="3"/>
                         <path d="M 10 95 L 490 35" fill="none" stroke="#9eb3ac" stroke-width="1.5" stroke-dasharray="5,5"/>
                         <text x="10" y="128" font-size="10" fill="#7a8c86">Jul</text>
                         <text x="105" y="128" font-size="10" fill="#7a8c86">Agu</text>
@@ -525,7 +602,7 @@ else:
 
         with g_right:
             st.markdown("""
-                <div class="v10-card">
+                <div class="v10-card" style="animation-delay: 0.38s;">
                     <div style="font-weight:700; font-size:15px; color:#122620;">Target Gotong Royong</div>
                     <div style="font-size:12px; color:#5c6f68;">Target partisipasi 24 KK bulan ini</div>
                     <div class="semi-gauge-wrap">
@@ -732,7 +809,7 @@ else:
         st.markdown('</div>', unsafe_allow_html=True)
 
     # ==========================================================================
-    # HALAMAN 5: KAS & IURAN WARGA
+    # HALAMAN 5: KAS & IURAN WARGA (REPORTS V10 DENGAN ANIMASI BATANG)
     # ==========================================================================
     elif active == "Kas & Iuran":
         st.markdown("""
@@ -747,12 +824,12 @@ else:
                     <div style="font-weight:700; font-size:15px; margin-bottom:4px;">Pemasukan vs Pengeluaran Kas (6 Bulan)</div>
                     <div style="font-size:12px; color:#5c6f68; margin-bottom:14px;">Hijau tua: Pemasukan Iuran • Hijau muda: Pengeluaran Operasional</div>
                     <div style="display:flex; align-items:flex-end; justify-content:space-around; height:120px; border-bottom:1px solid #e6ece9; padding-bottom:6px;">
-                        <div style="display:flex; gap:4px; align-items:flex-end;"><div style="width:14px; height:70px; background:#1b4d3e; border-radius:4px;"></div><div style="width:14px; height:40px; background:#81c784; border-radius:4px;"></div></div>
-                        <div style="display:flex; gap:4px; align-items:flex-end;"><div style="width:14px; height:85px; background:#1b4d3e; border-radius:4px;"></div><div style="width:14px; height:35px; background:#81c784; border-radius:4px;"></div></div>
-                        <div style="display:flex; gap:4px; align-items:flex-end;"><div style="width:14px; height:65px; background:#1b4d3e; border-radius:4px;"></div><div style="width:14px; height:50px; background:#81c784; border-radius:4px;"></div></div>
-                        <div style="display:flex; gap:4px; align-items:flex-end;"><div style="width:14px; height:95px; background:#1b4d3e; border-radius:4px;"></div><div style="width:14px; height:45px; background:#81c784; border-radius:4px;"></div></div>
-                        <div style="display:flex; gap:4px; align-items:flex-end;"><div style="width:14px; height:105px; background:#1b4d3e; border-radius:4px;"></div><div style="width:14px; height:38px; background:#81c784; border-radius:4px;"></div></div>
-                        <div style="display:flex; gap:4px; align-items:flex-end;"><div style="width:14px; height:110px; background:#1b4d3e; border-radius:4px;"></div><div style="width:14px; height:42px; background:#81c784; border-radius:4px;"></div></div>
+                        <div style="display:flex; gap:4px; align-items:flex-end;"><div class="bar-anim" style="width:14px; height:70px; background:#1b4d3e; border-radius:4px;"></div><div class="bar-anim" style="width:14px; height:40px; background:#81c784; border-radius:4px;"></div></div>
+                        <div style="display:flex; gap:4px; align-items:flex-end;"><div class="bar-anim" style="width:14px; height:85px; background:#1b4d3e; border-radius:4px;"></div><div class="bar-anim" style="width:14px; height:35px; background:#81c784; border-radius:4px;"></div></div>
+                        <div style="display:flex; gap:4px; align-items:flex-end;"><div class="bar-anim" style="width:14px; height:65px; background:#1b4d3e; border-radius:4px;"></div><div class="bar-anim" style="width:14px; height:50px; background:#81c784; border-radius:4px;"></div></div>
+                        <div style="display:flex; gap:4px; align-items:flex-end;"><div class="bar-anim" style="width:14px; height:95px; background:#1b4d3e; border-radius:4px;"></div><div class="bar-anim" style="width:14px; height:45px; background:#81c784; border-radius:4px;"></div></div>
+                        <div style="display:flex; gap:4px; align-items:flex-end;"><div class="bar-anim" style="width:14px; height:105px; background:#1b4d3e; border-radius:4px;"></div><div class="bar-anim" style="width:14px; height:38px; background:#81c784; border-radius:4px;"></div></div>
+                        <div style="display:flex; gap:4px; align-items:flex-end;"><div class="bar-anim" style="width:14px; height:110px; background:#1b4d3e; border-radius:4px;"></div><div class="bar-anim" style="width:14px; height:42px; background:#81c784; border-radius:4px;"></div></div>
                     </div>
                 </div>
             """, unsafe_allow_html=True)
