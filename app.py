@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
 
-# Pengaturan Halaman (Sidebar terbuka rapi secara default agar mudah dinavigasi)
+# Pengaturan Halaman
 st.set_page_config(
     page_title="WargaSigap - Portal RT 04 / RW 02",
     page_icon="https://img.icons8.com/fluency/48/neighborhood.png",
@@ -10,7 +10,7 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# CSS KUSTOM: SEAMLESS AUTO-EXPANDING CANVAS & DEEP FOREST GREEN SIDEBAR
+# CSS KUSTOM: FIX 100% ANTI-POTONG PADA AREA SCROLL & DEEP FOREST GREEN SIDEBAR
 # ==============================================================================
 st.markdown("""
 <style>
@@ -18,18 +18,7 @@ st.markdown("""
 @keyframes pageContentEnter {
     0% {
         opacity: 0;
-        transform: translateY(12px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes cardStagger {
-    0% {
-        opacity: 0;
-        transform: translateY(14px);
+        transform: translateY(10px);
     }
     100% {
         opacity: 1;
@@ -57,27 +46,44 @@ st.markdown("""
     background: transparent !important;
 }
 
-/* KANVAS KONTEN PUTIH MELENGKUNG (OTOMATIS MEMANJANG MENGIKUTI ISI, TIDAK TERPOTONG) */
-[data-testid="stMainBlockContainer"] {
+/* KUNCI UTAMA: WARNA PUTIH DITERAPKAN PADA [data-testid="stMain"] (SELURUH AREA SCROLL)
+   SEHINGGA TIDAK AKAN PERNAH TERPOTONG SAAT DI-SCROLL KE BAWAH! */
+[data-testid="stMain"] {
     background-color: #f7faf9 !important;
-    border-radius: 26px !important;
-    margin: 14px 18px 24px 10px !important;
-    padding: 26px 32px 42px 32px !important;
-    box-shadow: 0 12px 36px rgba(8, 26, 20, 0.25) !important;
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    height: auto !important;
-    min-height: 88vh !important;
-    overflow: visible !important;
-    animation: pageContentEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    border-top-left-radius: 28px !important;
+    border-bottom-left-radius: 28px !important;
+    margin-top: 10px !important;
+    margin-bottom: 10px !important;
+    margin-right: 10px !important;
+    box-shadow: -8px 0 32px rgba(8, 26, 20, 0.22) !important;
 }
 
-/* Pastikan seluruh teks & widget di dalam kanvas putih berwarna gelap & jelas */
-[data-testid="stMainBlockContainer"] p,
-[data-testid="stMainBlockContainer"] label,
-[data-testid="stMainBlockContainer"] .stRadio label span,
-[data-testid="stMainBlockContainer"] .stSelectbox label,
-[data-testid="stMainBlockContainer"] .stTextInput label {
-    color: #1a2421 !important;
+[data-testid="stMainBlockContainer"] {
+    background-color: transparent !important;
+    padding: 24px 32px 60px 32px !important;
+    max-width: 100% !important;
+    animation: pageContentEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Pastikan seluruh teks & widget di area utama berwarna gelap & kontras */
+[data-testid="stMain"] p,
+[data-testid="stMain"] label,
+[data-testid="stMain"] span,
+[data-testid="stMain"] h1,
+[data-testid="stMain"] h2,
+[data-testid="stMain"] h3,
+[data-testid="stMain"] h4 {
+    color: #1a2421;
+}
+
+/* Styling Container Bawaan Streamlit (border=True) jadi Kartu Putih Bersih V10 */
+[data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #ffffff !important;
+    border-radius: 16px !important;
+    border: 1px solid #e3ebe7 !important;
+    padding: 18px 20px !important;
+    box-shadow: 0 3px 12px rgba(18, 53, 42, 0.035) !important;
+    margin-bottom: 14px !important;
 }
 
 /* 3. STYLING SIDEBAR HIJAU TUA HUTAN */
@@ -112,7 +118,7 @@ st.markdown("""
     transform: translateX(4px);
 }
 
-/* Tombol Menu AKTIF di Sidebar (Putih Bersih Teks Hijau Pekat) */
+/* Tombol Menu AKTIF di Sidebar */
 [data-testid="stSidebar"] button[kind="primary"] {
     width: 100% !important;
     background: #ffffff !important;
@@ -141,7 +147,7 @@ st.markdown("""
     box-shadow: 0 4px 12px rgba(0,0,0,0.25) !important;
 }
 
-/* 4. KARTU-KARTU & KOMPONEN KONTEN */
+/* 4. KARTU-KARTU HTML KUSTOM */
 .v10-topbar {
     background: #ffffff;
     border-radius: 14px;
@@ -160,9 +166,8 @@ st.markdown("""
     border: 1px solid #e3ebe7;
     padding: 20px 22px;
     box-shadow: 0 3px 12px rgba(18, 53, 42, 0.035);
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
-    animation: cardStagger 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .v10-card:hover {
     transform: translateY(-3px);
@@ -174,13 +179,12 @@ st.markdown("""
     background: linear-gradient(135deg, #1b4d3e 0%, #113227 100%);
     border-radius: 16px;
     padding: 22px;
-    color: #ffffff;
+    color: #ffffff !important;
     box-shadow: 0 8px 22px rgba(18, 53, 42, 0.2);
-    margin-bottom: 16px;
-    transition: transform 0.28s ease;
+    margin-bottom: 14px;
 }
-.v10-green-card:hover {
-    transform: translateY(-3px);
+.v10-green-card h4, .v10-green-card p, .v10-green-card span {
+    color: #ffffff !important;
 }
 
 .spark-anim {
@@ -194,7 +198,7 @@ st.markdown("""
 
 .badge-up {
     background: #e6f4ea;
-    color: #137333;
+    color: #137333 !important;
     padding: 3px 9px;
     border-radius: 12px;
     font-size: 11px;
@@ -202,7 +206,7 @@ st.markdown("""
 }
 .badge-warn {
     background: #fef7e0;
-    color: #b06000;
+    color: #b06000 !important;
     padding: 3px 9px;
     border-radius: 12px;
     font-size: 11px;
@@ -210,7 +214,7 @@ st.markdown("""
 }
 .badge-high {
     background: #fce8e6;
-    color: #c5221f;
+    color: #c5221f !important;
     padding: 3px 10px;
     border-radius: 12px;
     font-size: 11px;
@@ -274,9 +278,9 @@ st.markdown("""
     margin-right: 6px;
 }
 
-/* SEMUA TOMBOL UTAMA & FORM SUBMIT DI KANVAS PUTIH BERWARNA HIJAU HUTAN */
-[data-testid="stMainBlockContainer"] button[kind="primary"],
-[data-testid="stMainBlockContainer"] [data-testid="stFormSubmitButton"] button {
+/* TOMBOL DI AREA UTAMA (HIJAU HUTAN) */
+[data-testid="stMain"] button[kind="primary"],
+[data-testid="stMain"] [data-testid="stFormSubmitButton"] button {
     background-color: #1b4d3e !important;
     color: #ffffff !important;
     border-radius: 10px !important;
@@ -284,18 +288,18 @@ st.markdown("""
     font-weight: 600 !important;
     transition: all 0.25s ease !important;
 }
-[data-testid="stMainBlockContainer"] button[kind="primary"] p,
-[data-testid="stMainBlockContainer"] [data-testid="stFormSubmitButton"] button p {
+[data-testid="stMain"] button[kind="primary"] p,
+[data-testid="stMain"] [data-testid="stFormSubmitButton"] button p {
     color: #ffffff !important;
 }
-[data-testid="stMainBlockContainer"] button[kind="primary"]:hover,
-[data-testid="stMainBlockContainer"] [data-testid="stFormSubmitButton"] button:hover {
+[data-testid="stMain"] button[kind="primary"]:hover,
+[data-testid="stMain"] [data-testid="stFormSubmitButton"] button:hover {
     background-color: #12352a !important;
     transform: translateY(-2px);
     box-shadow: 0 6px 14px rgba(27, 77, 62, 0.25);
 }
 
-[data-testid="stMainBlockContainer"] button[kind="secondary"] {
+[data-testid="stMain"] button[kind="secondary"] {
     background-color: #ffffff !important;
     color: #143d30 !important;
     border: 1px solid #d5e0dc !important;
@@ -303,7 +307,7 @@ st.markdown("""
     font-weight: 600 !important;
     transition: all 0.25s ease !important;
 }
-[data-testid="stMainBlockContainer"] button[kind="secondary"]:hover {
+[data-testid="stMain"] button[kind="secondary"]:hover {
     border-color: #1b4d3e !important;
     background-color: #f0f6f4 !important;
     transform: translateY(-2px);
@@ -345,46 +349,44 @@ if not st.session_state.logged_in:
         tab_daftar, tab_masuk = st.tabs(["Daftar Warga Baru", "Masuk Akun Warga"])
 
         with tab_daftar:
-            st.markdown('<div class="v10-card">', unsafe_allow_html=True)
-            with st.form("form_reg_v10"):
-                reg_nama = st.text_input("Nama Lengkap Sesuai KTP", placeholder="Contoh: Geraldi Pratama")
-                reg_rumah = st.text_input("Alamat / Nomor Rumah", placeholder="Contoh: Gang Melati No. 08")
-                reg_wa = st.text_input("Nomor WhatsApp Aktif", placeholder="Contoh: 081298765432")
-                reg_status = st.selectbox("Peran di Lingkungan", [
-                    "Warga / Kepala Keluarga",
-                    "Anggota Keluarga (Ibu / Pemuda)",
-                    "Karang Taruna (Tim Admin)",
-                    "Pengurus RT / RW"
-                ])
-                reg_pin = st.text_input("Buat PIN Keamanan (4 Angka)", type="password", max_chars=4)
-                if st.form_submit_button("Daftar & Masuk ke Dashboard", type="primary"):
-                    if reg_nama and reg_rumah and reg_wa and len(reg_pin) == 4:
-                        new_user = {"nama": reg_nama, "no_rumah": reg_rumah, "status": reg_status, "pin": reg_pin}
-                        st.session_state.registered_users[reg_wa] = new_user
-                        st.session_state.user_data = new_user
-                        st.session_state.logged_in = True
-                        st.rerun()
-                    else:
-                        st.error("Lengkapi semua data & pastikan PIN 4 angka.")
-            st.markdown('</div>', unsafe_allow_html=True)
+            with st.container(border=True):
+                with st.form("form_reg_v10", border=False):
+                    reg_nama = st.text_input("Nama Lengkap Sesuai KTP", placeholder="Contoh: Geraldi Pratama")
+                    reg_rumah = st.text_input("Alamat / Nomor Rumah", placeholder="Contoh: Gang Melati No. 08")
+                    reg_wa = st.text_input("Nomor WhatsApp Aktif", placeholder="Contoh: 081298765432")
+                    reg_status = st.selectbox("Peran di Lingkungan", [
+                        "Warga / Kepala Keluarga",
+                        "Anggota Keluarga (Ibu / Pemuda)",
+                        "Karang Taruna (Tim Admin)",
+                        "Pengurus RT / RW"
+                    ])
+                    reg_pin = st.text_input("Buat PIN Keamanan (4 Angka)", type="password", max_chars=4)
+                    if st.form_submit_button("Daftar & Masuk ke Dashboard", type="primary"):
+                        if reg_nama and reg_rumah and reg_wa and len(reg_pin) == 4:
+                            new_user = {"nama": reg_nama, "no_rumah": reg_rumah, "status": reg_status, "pin": reg_pin}
+                            st.session_state.registered_users[reg_wa] = new_user
+                            st.session_state.user_data = new_user
+                            st.session_state.logged_in = True
+                            st.rerun()
+                        else:
+                            st.error("Lengkapi semua data & pastikan PIN 4 angka.")
 
         with tab_masuk:
-            st.markdown('<div class="v10-card">', unsafe_allow_html=True)
-            with st.form("form_login_v10"):
-                login_wa = st.text_input("Nomor WhatsApp", value="08123456789")
-                login_pin = st.text_input("PIN (4 Angka)", type="password", value="1234")
-                if st.form_submit_button("Masuk Sekarang", type="primary"):
-                    users = st.session_state.registered_users
-                    if login_wa in users and users[login_wa]["pin"] == login_pin:
-                        st.session_state.user_data = users[login_wa]
-                        st.session_state.logged_in = True
-                        st.rerun()
-                    else:
-                        st.error("Nomor WA tidak terdaftar atau PIN salah.")
-            st.markdown('</div>', unsafe_allow_html=True)
+            with st.container(border=True):
+                with st.form("form_login_v10", border=False):
+                    login_wa = st.text_input("Nomor WhatsApp", value="08123456789")
+                    login_pin = st.text_input("PIN (4 Angka)", type="password", value="1234")
+                    if st.form_submit_button("Masuk Sekarang", type="primary"):
+                        users = st.session_state.registered_users
+                        if login_wa in users and users[login_wa]["pin"] == login_pin:
+                            st.session_state.user_data = users[login_wa]
+                            st.session_state.logged_in = True
+                            st.rerun()
+                        else:
+                            st.error("Nomor WA tidak terdaftar atau PIN salah.")
 
 # ==============================================================================
-# HALAMAN 2: WORKSPACE UTAMA (TANPA MINI-RAIL SAMPING + AUTO-EXPANDING CANVAS)
+# HALAMAN 2: WORKSPACE UTAMA (ANTI-POTONG + FULL CANVAS V10)
 # ==============================================================================
 else:
     user = st.session_state.user_data
@@ -454,7 +456,7 @@ else:
                 st.session_state.user_data = {}
                 st.rerun()
 
-    # --- KANVAS UTAMA FULL-WIDTH BERSIH ---
+    # --- TOP BAR PUTIH BERSIH ---
     st.markdown(f"""
         <div class="v10-topbar">
             <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:#2b3d37;">
@@ -491,7 +493,7 @@ else:
         k1, k2, k3, k4 = st.columns(4)
         with k1:
             st.markdown("""
-                <div class="v10-card" style="animation-delay: 0.04s;">
+                <div class="v10-card">
                     <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:#5c6f68; font-weight:600;">
                         <img src="https://img.icons8.com/fluency/48/money-bag.png" width="20"> Saldo Kas RT 04
                     </div>
@@ -505,7 +507,7 @@ else:
 
         with k2:
             st.markdown("""
-                <div class="v10-card" style="animation-delay: 0.09s;">
+                <div class="v10-card">
                     <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:#5c6f68; font-weight:600;">
                         <img src="https://img.icons8.com/fluency/48/handshake.png" width="20"> Partisipasi Bakti
                     </div>
@@ -519,7 +521,7 @@ else:
 
         with k3:
             st.markdown("""
-                <div class="v10-card" style="animation-delay: 0.14s;">
+                <div class="v10-card">
                     <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:#5c6f68; font-weight:600;">
                         <img src="https://img.icons8.com/fluency/48/ok.png" width="20"> Laporan Selesai
                     </div>
@@ -533,7 +535,7 @@ else:
 
         with k4:
             st.markdown("""
-                <div class="v10-card" style="animation-delay: 0.19s;">
+                <div class="v10-card">
                     <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:#5c6f68; font-weight:600;">
                         <img src="https://img.icons8.com/fluency/48/conference-call.png" width="20"> Warga Terdaftar
                     </div>
@@ -549,7 +551,7 @@ else:
         a1, a2, a3, a4 = st.columns(4)
         with a1:
             st.markdown("""
-                <div class="v10-card" style="padding:14px; animation-delay: 0.22s;">
+                <div class="v10-card" style="padding:14px;">
                     <div style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#122620;">
                         <img src="https://img.icons8.com/fluency/48/broom.png" width="22"> Kerja Bakti Minggu
                     </div>
@@ -562,7 +564,7 @@ else:
 
         with a2:
             st.markdown("""
-                <div class="v10-card" style="padding:14px; animation-delay: 0.25s;">
+                <div class="v10-card" style="padding:14px;">
                     <div style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#122620;">
                         <img src="https://img.icons8.com/fluency/48/idea.png" width="22"> 2 Usulan Musyawarah
                     </div>
@@ -575,7 +577,7 @@ else:
 
         with a3:
             st.markdown("""
-                <div class="v10-card" style="padding:14px; animation-delay: 0.28s;">
+                <div class="v10-card" style="padding:14px;">
                     <div style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#122620;">
                         <img src="https://img.icons8.com/fluency/48/siren.png" width="22"> 1 Laporan Menunggu
                     </div>
@@ -588,7 +590,7 @@ else:
 
         with a4:
             st.markdown("""
-                <div class="v10-card" style="padding:14px; animation-delay: 0.31s;">
+                <div class="v10-card" style="padding:14px;">
                     <div style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#b06000;">
                         <img src="https://img.icons8.com/fluency/48/qr-code.png" width="22"> Iuran Des: Belum Lunas
                     </div>
@@ -603,7 +605,7 @@ else:
         g_left, g_right = st.columns([1.85, 1])
         with g_left:
             st.markdown("""
-                <div class="v10-card" style="animation-delay: 0.35s;">
+                <div class="v10-card">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                         <div>
                             <div style="font-weight:700; font-size:15px; color:#122620;">Kas Masuk vs Target Iuran Bulanan</div>
@@ -636,7 +638,7 @@ else:
 
         with g_right:
             st.markdown("""
-                <div class="v10-card" style="animation-delay: 0.38s;">
+                <div class="v10-card">
                     <div style="font-weight:700; font-size:15px; color:#122620;">Target Gotong Royong</div>
                     <div style="font-size:12px; color:#5c6f68;">Target partisipasi 24 KK bulan ini</div>
                     <div class="semi-gauge-wrap">
@@ -676,42 +678,41 @@ else:
         col_list, col_side = st.columns([2, 1])
 
         with col_list:
-            st.markdown('<div class="v10-card">', unsafe_allow_html=True)
-            st.markdown("#### Daftar Agenda & Kebutuhan Peran Minggu Ini")
-            
-            agenda_items = [
-                ("Kerja Bakti Saluran Air Gang Melati", "Minggu, 13 Des • 07.00 WIB • Butuh Tenaga, Konsumsi & Alat", "Prioritas", "badge-high", "https://img.icons8.com/fluency/48/broom.png"),
-                ("Rapat Musyawarah Warga & Karang Taruna", "Sabtu, 19 Des • 19.30 WIB • Rumah Ketua RT (No. 01)", "Terjadwal", "badge-warn", "https://img.icons8.com/fluency/48/meeting.png"),
-                ("Pembaruan Papan Pengumuman Pos Ronda", "Setiap Senin • Dikelola Admin Karang Taruna", "Rutin", "badge-up", "https://img.icons8.com/fluency/48/noticeboard.png")
-            ]
-            for judul, sub, tag, badge_cls, ico in agenda_items:
-                st.markdown(f"""
-                    <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #edf2f0;">
-                        <div style="display:flex; align-items:center; gap:12px;">
-                            <img src="{ico}" width="32">
-                            <div>
-                                <div style="font-weight:700; font-size:14px; color:#122620;">{judul}</div>
-                                <div style="font-size:12px; color:#5c6f68;">{sub}</div>
-                            </div>
-                        </div>
-                        <span class="{badge_cls}">{tag}</span>
-                    </div>
-                """, unsafe_allow_html=True)
-
-            st.write("")
-            st.markdown(f"**Konfirmasi Peran untuk {user['nama']} ({user['no_rumah']}):**")
-            peran = st.radio(
-                "Pilih bentuk kontribusi Anda pada Kerja Bakti Minggu ini:",
-                [
-                    "Tenaga Fisik (Bersih-bersih saluran air & pemangkasan pohon)",
-                    "Konsumsi (Sediakan air mineral, gorengan, atau teh hangat)",
-                    "Pinjamkan Alat (Cangkul, sapu lidi, gerobak dorong, tangga)",
-                    "Dokumentasi & Papan Fisik (Karang Taruna)"
+            with st.container(border=True):
+                st.markdown("#### Daftar Agenda & Kebutuhan Peran Minggu Ini")
+                
+                agenda_items = [
+                    ("Kerja Bakti Saluran Air Gang Melati", "Minggu, 13 Des • 07.00 WIB • Butuh Tenaga, Konsumsi & Alat", "Prioritas", "badge-high", "https://img.icons8.com/fluency/48/broom.png"),
+                    ("Rapat Musyawarah Warga & Karang Taruna", "Sabtu, 19 Des • 19.30 WIB • Rumah Ketua RT (No. 01)", "Terjadwal", "badge-warn", "https://img.icons8.com/fluency/48/meeting.png"),
+                    ("Pembaruan Papan Pengumuman Pos Ronda", "Setiap Senin • Dikelola Admin Karang Taruna", "Rutin", "badge-up", "https://img.icons8.com/fluency/48/noticeboard.png")
                 ]
-            )
-            if st.button("Konfirmasi Kehadiran & Peran", type="primary"):
-                st.success(f"Terima kasih **{user['nama']}**! Anda tercatat pada peran: **{peran}**.")
-            st.markdown('</div>', unsafe_allow_html=True)
+                for judul, sub, tag, badge_cls, ico in agenda_items:
+                    st.markdown(f"""
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #edf2f0;">
+                            <div style="display:flex; align-items:center; gap:12px;">
+                                <img src="{ico}" width="32">
+                                <div>
+                                    <div style="font-weight:700; font-size:14px; color:#122620;">{judul}</div>
+                                    <div style="font-size:12px; color:#5c6f68;">{sub}</div>
+                                </div>
+                            </div>
+                            <span class="{badge_cls}">{tag}</span>
+                        </div>
+                    """, unsafe_allow_html=True)
+
+                st.write("")
+                st.markdown(f"**Konfirmasi Peran untuk {user['nama']} ({user['no_rumah']}):**")
+                peran = st.radio(
+                    "Pilih bentuk kontribusi Anda pada Kerja Bakti Minggu ini:",
+                    [
+                        "Tenaga Fisik (Bersih-bersih saluran air & pemangkasan pohon)",
+                        "Konsumsi (Sediakan air mineral, gorengan, atau teh hangat)",
+                        "Pinjamkan Alat (Cangkul, sapu lidi, gerobak dorong, tangga)",
+                        "Dokumentasi & Papan Fisik (Karang Taruna)"
+                    ]
+                )
+                if st.button("Konfirmasi Kehadiran & Peran", type="primary"):
+                    st.success(f"Terima kasih **{user['nama']}**! Anda tercatat pada peran: **{peran}**.")
 
         with col_side:
             st.markdown("""
@@ -750,41 +751,39 @@ else:
 
         c_l1, c_l2 = st.columns([1, 1.3])
         with c_l1:
-            st.markdown('<div class="v10-card">', unsafe_allow_html=True)
-            st.subheader("Buat Laporan Baru")
-            with st.form("form_lapor_v10"):
-                kat = st.selectbox("Kategori Masalah", ["Lampu Jalan Mati", "Selokan Mampet", "Jalan Berlubang", "Sampah Liar"])
-                lok = st.text_input("Detail Lokasi", placeholder="Contoh: Pertigaan Gang Melati")
-                foto = st.file_uploader("Unggah Foto Lapangan", type=["jpg", "png"])
-                if st.form_submit_button("Kirim Laporan", type="primary"):
-                    if lok:
-                        st.success(f"Laporan oleh **{user['nama']}** terkirim! Pengurus RT akan segera memproses.")
-                    else:
-                        st.warning("Isi lokasi terlebih dahulu.")
-            st.markdown('</div>', unsafe_allow_html=True)
+            with st.container(border=True):
+                st.subheader("Buat Laporan Baru")
+                with st.form("form_lapor_v10", border=False):
+                    kat = st.selectbox("Kategori Masalah", ["Lampu Jalan Mati", "Selokan Mampet", "Jalan Berlubang", "Sampah Liar"])
+                    lok = st.text_input("Detail Lokasi", placeholder="Contoh: Pertigaan Gang Melati")
+                    foto = st.file_uploader("Unggah Foto Lapangan", type=["jpg", "png"])
+                    if st.form_submit_button("Kirim Laporan", type="primary"):
+                        if lok:
+                            st.success(f"Laporan oleh **{user['nama']}** terkirim! Pengurus RT akan segera memproses.")
+                        else:
+                            st.warning("Isi lokasi terlebih dahulu.")
 
         with c_l2:
-            st.markdown('<div class="v10-card">', unsafe_allow_html=True)
-            st.subheader("Status Tindak Lanjut Pengurus")
-            laporan_data = [
-                ("Lampu Jalan Pertigaan Blok B Mati", "Selesai Diperbaiki • Sudah diganti LED baru", "Selesai", "badge-up", "https://img.icons8.com/fluency/48/light-on.png"),
-                ("Selokan Mampet Gang Melati", "Sedang Diproses • Masuk agenda kerja bakti Minggu", "Diproses", "badge-warn", "https://img.icons8.com/fluency/48/maintenance.png"),
-                ("Tutup Gorong-gorong Besi Retak", "Menunggu Pengecekan • Dilaporkan oleh Mas Irsyad", "Menunggu", "badge-high", "https://img.icons8.com/fluency/48/error.png"),
-            ]
-            for title, desc, st_lbl, b_cls, ico in laporan_data:
-                st.markdown(f"""
-                    <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #edf2f0;">
-                        <div style="display:flex; align-items:center; gap:12px;">
-                            <img src="{ico}" width="30">
-                            <div>
-                                <div style="font-weight:700; font-size:14px; color:#122620;">{title}</div>
-                                <div style="font-size:12px; color:#5c6f68;">{desc}</div>
+            with st.container(border=True):
+                st.subheader("Status Tindak Lanjut Pengurus")
+                laporan_data = [
+                    ("Lampu Jalan Pertigaan Blok B Mati", "Selesai Diperbaiki • Sudah diganti LED baru", "Selesai", "badge-up", "https://img.icons8.com/fluency/48/light-on.png"),
+                    ("Selokan Mampet Gang Melati", "Sedang Diproses • Masuk agenda kerja bakti Minggu", "Diproses", "badge-warn", "https://img.icons8.com/fluency/48/maintenance.png"),
+                    ("Tutup Gorong-gorong Besi Retak", "Menunggu Pengecekan • Dilaporkan oleh Mas Irsyad", "Menunggu", "badge-high", "https://img.icons8.com/fluency/48/error.png"),
+                ]
+                for title, desc, st_lbl, b_cls, ico in laporan_data:
+                    st.markdown(f"""
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #edf2f0;">
+                            <div style="display:flex; align-items:center; gap:12px;">
+                                <img src="{ico}" width="30">
+                                <div>
+                                    <div style="font-weight:700; font-size:14px; color:#122620;">{title}</div>
+                                    <div style="font-size:12px; color:#5c6f68;">{desc}</div>
+                                </div>
                             </div>
+                            <span class="{b_cls}">{st_lbl}</span>
                         </div>
-                        <span class="{b_cls}">{st_lbl}</span>
-                    </div>
-                """, unsafe_allow_html=True)
-            st.markdown('</div>', unsafe_allow_html=True)
+                    """, unsafe_allow_html=True)
 
     # ==========================================================================
     # HALAMAN 4: USULAN MUSYAWARAH
@@ -795,52 +794,51 @@ else:
             <h2 style="margin:2px 0 12px 0; font-weight:800; color:#122620;">Kotak Usulan Pra-Musyawarah Warga</h2>
         """, unsafe_allow_html=True)
 
-        st.markdown('<div class="v10-card">', unsafe_allow_html=True)
-        with st.form("form_usul_v10"):
-            usul_baru = st.text_input("Tulis Usulan / Ide Baru Anda", placeholder="Contoh: Pengadaan Cermin Cembung di Tikungan")
-            if st.form_submit_button("Kirim Usulan", type="primary"):
-                if usul_baru:
-                    st.success(f"Usulan '{usul_baru}' ditambahkan ke daftar diskusi warga!")
+        with st.container(border=True):
+            with st.form("form_usul_v10", border=False):
+                usul_baru = st.text_input("Tulis Usulan / Ide Baru Anda", placeholder="Contoh: Pengadaan Cermin Cembung di Tikungan")
+                if st.form_submit_button("Kirim Usulan", type="primary"):
+                    if usul_baru:
+                        st.success(f"Usulan '{usul_baru}' ditambahkan ke daftar diskusi warga!")
 
-        st.divider()
-        if "v10_vote1" not in st.session_state:
-            st.session_state.v10_vote1 = 24
-        if "v10_vote2" not in st.session_state:
-            st.session_state.v10_vote2 = 19
+            st.divider()
+            if "v10_vote1" not in st.session_state:
+                st.session_state.v10_vote1 = 24
+            if "v10_vote2" not in st.session_state:
+                st.session_state.v10_vote2 = 19
 
-        u1, u2 = st.columns([4, 1])
-        with u1:
-            st.markdown("""
-                <div style="display:flex; align-items:center; gap:12px;">
-                    <img src="https://img.icons8.com/fluency/48/idea.png" width="30">
-                    <div>
-                        <b style="color:#122620;">1. Pemasangan Cermin Cembung di Tikungan Pos Ronda</b><br>
-                        <span style='font-size:12px; color:#5c6f68;'>Pengusul: Pak Adi • Status: Masuk Agenda Rapat Sabtu</span>
+            u1, u2 = st.columns([4, 1])
+            with u1:
+                st.markdown("""
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <img src="https://img.icons8.com/fluency/48/idea.png" width="30">
+                        <div>
+                            <b style="color:#122620;">1. Pemasangan Cermin Cembung di Tikungan Pos Ronda</b><br>
+                            <span style='font-size:12px; color:#5c6f68;'>Pengusul: Pak Adi • Status: Masuk Agenda Rapat Sabtu</span>
+                        </div>
                     </div>
-                </div>
-            """, unsafe_allow_html=True)
-        with u2:
-            if st.button(f"Dukung ({st.session_state.v10_vote1})", key="v10_b1", type="primary"):
-                st.session_state.v10_vote1 += 1
-                st.rerun()
+                """, unsafe_allow_html=True)
+            with u2:
+                if st.button(f"Dukung ({st.session_state.v10_vote1})", key="v10_b1", type="primary"):
+                    st.session_state.v10_vote1 += 1
+                    st.rerun()
 
-        st.write("")
-        u3, u4 = st.columns([4, 1])
-        with u3:
-            st.markdown("""
-                <div style="display:flex; align-items:center; gap:12px;">
-                    <img src="https://img.icons8.com/fluency/48/recycle-sign.png" width="30">
-                    <div>
-                        <b style="color:#122620;">2. Bank Sampah Anorganik Dikelola Karang Taruna</b><br>
-                        <span style='font-size:12px; color:#5c6f68;'>Pengusul: Aisyah • Status: Diskusi Warga</span>
+            st.write("")
+            u3, u4 = st.columns([4, 1])
+            with u3:
+                st.markdown("""
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <img src="https://img.icons8.com/fluency/48/recycle-sign.png" width="30">
+                        <div>
+                            <b style="color:#122620;">2. Bank Sampah Anorganik Dikelola Karang Taruna</b><br>
+                            <span style='font-size:12px; color:#5c6f68;'>Pengusul: Aisyah • Status: Diskusi Warga</span>
+                        </div>
                     </div>
-                </div>
-            """, unsafe_allow_html=True)
-        with u4:
-            if st.button(f"Dukung ({st.session_state.v10_vote2})", key="v10_b2", type="primary"):
-                st.session_state.v10_vote2 += 1
-                st.rerun()
-        st.markdown('</div>', unsafe_allow_html=True)
+                """, unsafe_allow_html=True)
+            with u4:
+                if st.button(f"Dukung ({st.session_state.v10_vote2})", key="v10_b2", type="primary"):
+                    st.session_state.v10_vote2 += 1
+                    st.rerun()
 
     # ==========================================================================
     # HALAMAN 5: KAS & IURAN WARGA
@@ -891,31 +889,29 @@ else:
 
         col_i1, col_i2 = st.columns([1, 1.4])
         with col_i1:
-            st.markdown('<div class="v10-card">', unsafe_allow_html=True)
-            st.subheader(f"Tagihan Pribadi: {user['nama']}")
-            st.caption("Privasi Terjaga: Status tunggakan hanya dapat dilihat oleh masing-masing warga dan Bendahara RT.")
-            st.metric("Iuran Desember 2026", "Rp 25.000", "Status: Belum Lunas")
-            metode = st.selectbox("Metode Pembayaran", ["QRIS Kas RT 04", "Tunai ke Bendahara RT"])
-            if st.button("Bayar Iuran Sekarang", type="primary"):
-                if "QRIS" in metode:
-                    st.image("https://img.icons8.com/fluency/144/qr-code.png", width=130, caption="Scan QRIS Kas RT 04")
-                else:
-                    st.success("Konfirmasi bayar tunai dicatat. Silakan serahkan ke Bendahara RT.")
-            st.markdown('</div>', unsafe_allow_html=True)
+            with st.container(border=True):
+                st.subheader(f"Tagihan Pribadi: {user['nama']}")
+                st.caption("Privasi Terjaga: Status tunggakan hanya dapat dilihat oleh masing-masing warga dan Bendahara RT.")
+                st.metric("Iuran Desember 2026", "Rp 25.000", "Status: Belum Lunas")
+                metode = st.selectbox("Metode Pembayaran", ["QRIS Kas RT 04", "Tunai ke Bendahara RT"])
+                if st.button("Bayar Iuran Sekarang", type="primary"):
+                    if "QRIS" in metode:
+                        st.image("https://img.icons8.com/fluency/144/qr-code.png", width=130, caption="Scan QRIS Kas RT 04")
+                    else:
+                        st.success("Konfirmasi bayar tunai dicatat. Silakan serahkan ke Bendahara RT.")
 
         with col_i2:
-            st.markdown('<div class="v10-card">', unsafe_allow_html=True)
-            st.subheader("Buku Kas Terbuka RT 04")
-            df_kas = pd.DataFrame({
-                "Tanggal": ["01 Des 2026", "02 Des 2026", "04 Des 2026", "06 Des 2026"],
-                "Keterangan Transaksi": [
-                    "Akumulasi Iuran Warga Minggu ke-1",
-                    "Pembelian 3 Lampu LED Jalan & Kabel",
-                    "Konsumsi Rapat Koordinasi Pengurus",
-                    "Iuran Kas Sosial Warga"
-                ],
-                "Jenis": ["Pemasukan", "Pengeluaran", "Pengeluaran", "Pemasukan"],
-                "Nominal": ["Rp 1.125.000", "Rp 330.000", "Rp 150.000", "Rp 450.000"]
-            })
-            st.dataframe(df_kas, use_container_width=True, hide_index=True)
-            st.markdown('</div>', unsafe_allow_html=True)
+            with st.container(border=True):
+                st.subheader("Buku Kas Terbuka RT 04")
+                df_kas = pd.DataFrame({
+                    "Tanggal": ["01 Des 2026", "02 Des 2026", "04 Des 2026", "06 Des 2026"],
+                    "Keterangan Transaksi": [
+                        "Akumulasi Iuran Warga Minggu ke-1",
+                        "Pembelian 3 Lampu LED Jalan & Kabel",
+                        "Konsumsi Rapat Koordinasi Pengurus",
+                        "Iuran Kas Sosial Warga"
+                    ],
+                    "Jenis": ["Pemasukan", "Pengeluaran", "Pengeluaran", "Pemasukan"],
+                    "Nominal": ["Rp 1.125.000", "Rp 330.000", "Rp 150.000", "Rp 450.000"]
+                })
+                st.dataframe(df_kas, use_container_width=True, hide_index=True)
