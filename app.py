@@ -10,7 +10,7 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# CSS KUSTOM: RESPONSIF DESKTOP & HP (MOBILE-FRIENDLY + ANTI-POTONG)
+# CSS KUSTOM: DESKTOP & HP CLEAN V10 (TANPA TOP NAV BAR)
 # ==============================================================================
 st.markdown("""
 <style>
@@ -124,12 +124,15 @@ st.markdown("""
     font-size: 13.5px !important;
 }
 
+/* Tombol Buka Sidebar (Pojok Kiri Atas) dibuat jelas untuk Desktop & HP */
 [data-testid="stSidebarCollapsedControl"] {
     background-color: #1b4d3e !important;
     color: #ffffff !important;
     border-radius: 50% !important;
-    margin-top: 10px !important;
-    margin-left: 10px !important;
+    margin-top: 12px !important;
+    margin-left: 12px !important;
+    width: 40px !important;
+    height: 40px !important;
     box-shadow: 0 4px 12px rgba(0,0,0,0.25) !important;
 }
 [data-testid="stSidebarCollapsedControl"] svg {
@@ -159,6 +162,10 @@ st.markdown("""
     box-shadow: 0 3px 12px rgba(18, 53, 42, 0.035);
     margin-bottom: 14px;
     transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+.v10-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(20, 61, 48, 0.08);
 }
 
 .v10-green-card {
@@ -295,19 +302,16 @@ st.markdown("""
    5. ATURAN KHUSUS LAYAR HP / MOBILE (LEBAR <= 768px)
    ============================================================================ */
 @media (max-width: 768px) {
-    /* Hilangkan margin & lengkungan samping agar layar HP full 100% */
     [data-testid="stMain"] {
         border-radius: 0px !important;
         margin: 0px !important;
         box-shadow: none !important;
     }
 
-    /* Padding lebih ramping & beri ruang di atas untuk tombol hamburger Streamlit */
     [data-testid="stMainBlockContainer"] {
-        padding: 48px 14px 48px 14px !important;
+        padding: 54px 14px 48px 14px !important;
     }
 
-    /* Topbar menyesuaikan layar HP secara vertikal */
     .v10-topbar {
         padding: 10px 14px !important;
         flex-direction: column !important;
@@ -315,7 +319,6 @@ st.markdown("""
         font-size: 12px !important;
     }
 
-    /* Kartu lebih rapat agar nyaman di-scroll di HP */
     .v10-card {
         padding: 14px 16px !important;
         border-radius: 14px !important;
@@ -325,19 +328,12 @@ st.markdown("""
         padding: 14px 14px !important;
     }
 
-    /* Ukuran judul menyesuaikan layar HP */
     [data-testid="stMain"] h2 {
         font-size: 20px !important;
         line-height: 1.25 !important;
     }
     [data-testid="stMain"] h3 {
         font-size: 17px !important;
-    }
-
-    /* Perkecil sedikit tombol navigasi mobile agar muat rapi */
-    [data-testid="stMain"] button {
-        padding: 8px 10px !important;
-        font-size: 13px !important;
     }
 }
 </style>
@@ -414,7 +410,7 @@ if not st.session_state.logged_in:
                             st.error("Nomor WA tidak terdaftar atau PIN salah.")
 
 # ==============================================================================
-# HALAMAN 2: WORKSPACE UTAMA (DESKTOP & MOBILE READY)
+# HALAMAN 2: WORKSPACE UTAMA (BERSIH TANPA TOP NAV BAR)
 # ==============================================================================
 else:
     user = st.session_state.user_data
@@ -428,7 +424,7 @@ else:
         ("Kas & Iuran", "Kas & Iuran Warga", "https://img.icons8.com/fluency/48/money-bag.png")
     ]
 
-    # --- SIDEBAR HIJAU TUA HUTAN (UNTUK DESKTOP & DRAWER HP) ---
+    # --- SIDEBAR HIJAU TUA HUTAN ---
     with st.sidebar:
         st.markdown("""
             <div style="display:flex; align-items:center; gap:10px; padding:4px 4px 18px 4px;">
@@ -482,16 +478,6 @@ else:
             if st.button("Keluar Akun", key="v10_logout", type="secondary"):
                 st.session_state.logged_in = False
                 st.session_state.user_data = {}
-                st.rerun()
-
-    # --- NAVIGASI CEPAT DI ATAS (MEMUDAHKAN PENGGUNA HP TANPA BUKA SIDEBAR) ---
-    nav_cols = st.columns(5)
-    short_labels = ["Dashboard", "Jadwal", "Lapor", "Usulan", "Kas & Iuran"]
-    for idx, (key_name, _, _) in enumerate(nav_options):
-        with nav_cols[idx]:
-            btn_style = "primary" if active == key_name else "secondary"
-            if st.button(short_labels[idx], key=f"top_nav_{key_name}", type=btn_style):
-                st.session_state.active_menu = key_name
                 st.rerun()
 
     # --- TOP BAR PUTIH BERSIH ---
