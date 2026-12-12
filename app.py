@@ -10,27 +10,19 @@ st.set_page_config(
 )
 
 # ==============================================================================
-# CSS KUSTOM: FIX 100% ANTI-POTONG PADA AREA SCROLL & DEEP FOREST GREEN SIDEBAR
+# CSS KUSTOM: RESPONSIF DESKTOP & HP (MOBILE-FRIENDLY + ANTI-POTONG)
 # ==============================================================================
 st.markdown("""
 <style>
 /* 1. ANIMASI SMOOTH TRANSITION */
 @keyframes pageContentEnter {
-    0% {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    0% { opacity: 0; transform: translateY(10px); }
+    100% { opacity: 1; transform: translateY(0); }
 }
-
 @keyframes drawStroke {
     0% { stroke-dashoffset: 600; }
     100% { stroke-dashoffset: 0; }
 }
-
 @keyframes barRise {
     0% { transform: scaleY(0); transform-origin: bottom; }
     100% { transform: scaleY(1); transform-origin: bottom; }
@@ -46,8 +38,7 @@ st.markdown("""
     background: transparent !important;
 }
 
-/* KUNCI UTAMA: WARNA PUTIH DITERAPKAN PADA [data-testid="stMain"] (SELURUH AREA SCROLL)
-   SEHINGGA TIDAK AKAN PERNAH TERPOTONG SAAT DI-SCROLL KE BAWAH! */
+/* KANVAS PUTIH UTAMA (DESKTOP) */
 [data-testid="stMain"] {
     background-color: #f7faf9 !important;
     border-top-left-radius: 28px !important;
@@ -76,7 +67,7 @@ st.markdown("""
     color: #1a2421;
 }
 
-/* Styling Container Bawaan Streamlit (border=True) jadi Kartu Putih Bersih V10 */
+/* Styling Container Bawaan Streamlit (border=True) */
 [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] {
     background-color: #ffffff !important;
     border-radius: 16px !important;
@@ -88,7 +79,7 @@ st.markdown("""
 
 /* 3. STYLING SIDEBAR HIJAU TUA HUTAN */
 [data-testid="stSidebar"] {
-    background: transparent !important;
+    background: #143a2e !important;
     border-right: none !important;
 }
 [data-testid="stSidebar"] > div:first-child {
@@ -96,7 +87,6 @@ st.markdown("""
     padding-top: 18px !important;
 }
 
-/* Tombol Menu Tidak Aktif di Sidebar */
 [data-testid="stSidebar"] button[kind="secondary"] {
     width: 100% !important;
     background: rgba(255, 255, 255, 0.08) !important;
@@ -105,7 +95,7 @@ st.markdown("""
     padding: 10px 14px !important;
     text-align: left !important;
     justify-content: flex-start !important;
-    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transition: all 0.25s ease !important;
 }
 [data-testid="stSidebar"] button[kind="secondary"] p,
 [data-testid="stSidebar"] button[kind="secondary"] span {
@@ -115,10 +105,8 @@ st.markdown("""
 }
 [data-testid="stSidebar"] button[kind="secondary"]:hover {
     background: rgba(255, 255, 255, 0.18) !important;
-    transform: translateX(4px);
 }
 
-/* Tombol Menu AKTIF di Sidebar */
 [data-testid="stSidebar"] button[kind="primary"] {
     width: 100% !important;
     background: #ffffff !important;
@@ -128,7 +116,6 @@ st.markdown("""
     text-align: left !important;
     justify-content: flex-start !important;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22) !important;
-    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 [data-testid="stSidebar"] button[kind="primary"] p,
 [data-testid="stSidebar"] button[kind="primary"] span {
@@ -137,14 +124,16 @@ st.markdown("""
     font-size: 13.5px !important;
 }
 
-/* Tombol Buka/Tutup Sidebar Bawaan Streamlit */
 [data-testid="stSidebarCollapsedControl"] {
-    background-color: #ffffff !important;
-    color: #143d30 !important;
+    background-color: #1b4d3e !important;
+    color: #ffffff !important;
     border-radius: 50% !important;
-    margin-top: 14px !important;
-    margin-left: 14px !important;
+    margin-top: 10px !important;
+    margin-left: 10px !important;
     box-shadow: 0 4px 12px rgba(0,0,0,0.25) !important;
+}
+[data-testid="stSidebarCollapsedControl"] svg {
+    fill: #ffffff !important;
 }
 
 /* 4. KARTU-KARTU HTML KUSTOM */
@@ -156,7 +145,9 @@ st.markdown("""
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
     box-shadow: 0 2px 8px rgba(18, 53, 42, 0.03);
 }
 
@@ -164,36 +155,31 @@ st.markdown("""
     background: #ffffff;
     border-radius: 16px;
     border: 1px solid #e3ebe7;
-    padding: 20px 22px;
+    padding: 18px 20px;
     box-shadow: 0 3px 12px rgba(18, 53, 42, 0.035);
     margin-bottom: 14px;
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
-}
-.v10-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 26px rgba(20, 61, 48, 0.08);
-    border-color: #bfd6cd;
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
 }
 
 .v10-green-card {
     background: linear-gradient(135deg, #1b4d3e 0%, #113227 100%);
     border-radius: 16px;
-    padding: 22px;
+    padding: 20px;
     color: #ffffff !important;
     box-shadow: 0 8px 22px rgba(18, 53, 42, 0.2);
     margin-bottom: 14px;
 }
-.v10-green-card h4, .v10-green-card p, .v10-green-card span {
+.v10-green-card h2, .v10-green-card h4, .v10-green-card p, .v10-green-card span {
     color: #ffffff !important;
 }
 
 .spark-anim {
     stroke-dasharray: 600;
     stroke-dashoffset: 0;
-    animation: drawStroke 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: drawStroke 1.15s ease forwards;
 }
 .bar-anim {
-    animation: barRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: barRise 0.65s ease forwards;
 }
 
 .badge-up {
@@ -203,6 +189,7 @@ st.markdown("""
     border-radius: 12px;
     font-size: 11px;
     font-weight: 700;
+    white-space: nowrap;
 }
 .badge-warn {
     background: #fef7e0;
@@ -211,6 +198,7 @@ st.markdown("""
     border-radius: 12px;
     font-size: 11px;
     font-weight: 700;
+    white-space: nowrap;
 }
 .badge-high {
     background: #fce8e6;
@@ -219,6 +207,7 @@ st.markdown("""
     border-radius: 12px;
     font-size: 11px;
     font-weight: 700;
+    white-space: nowrap;
 }
 
 .semi-gauge-wrap {
@@ -250,18 +239,18 @@ st.markdown("""
 }
 
 .donut-v10 {
-    width: 130px;
-    height: 130px;
+    width: 120px;
+    height: 120px;
+    min-width: 120px;
     border-radius: 50%;
     background: conic-gradient(#1b4d3e 0% 42%, #4caf50 42% 68%, #f4b400 68% 85%, #e06040 85% 100%);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: auto;
 }
 .donut-v10-inner {
-    width: 82px;
-    height: 82px;
+    width: 76px;
+    height: 76px;
     border-radius: 50%;
     background: #ffffff;
     display: flex;
@@ -286,17 +275,11 @@ st.markdown("""
     border-radius: 10px !important;
     border: none !important;
     font-weight: 600 !important;
-    transition: all 0.25s ease !important;
+    width: 100% !important;
 }
 [data-testid="stMain"] button[kind="primary"] p,
 [data-testid="stMain"] [data-testid="stFormSubmitButton"] button p {
     color: #ffffff !important;
-}
-[data-testid="stMain"] button[kind="primary"]:hover,
-[data-testid="stMain"] [data-testid="stFormSubmitButton"] button:hover {
-    background-color: #12352a !important;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(27, 77, 62, 0.25);
 }
 
 [data-testid="stMain"] button[kind="secondary"] {
@@ -305,12 +288,57 @@ st.markdown("""
     border: 1px solid #d5e0dc !important;
     border-radius: 10px !important;
     font-weight: 600 !important;
-    transition: all 0.25s ease !important;
+    width: 100% !important;
 }
-[data-testid="stMain"] button[kind="secondary"]:hover {
-    border-color: #1b4d3e !important;
-    background-color: #f0f6f4 !important;
-    transform: translateY(-2px);
+
+/* ============================================================================
+   5. ATURAN KHUSUS LAYAR HP / MOBILE (LEBAR <= 768px)
+   ============================================================================ */
+@media (max-width: 768px) {
+    /* Hilangkan margin & lengkungan samping agar layar HP full 100% */
+    [data-testid="stMain"] {
+        border-radius: 0px !important;
+        margin: 0px !important;
+        box-shadow: none !important;
+    }
+
+    /* Padding lebih ramping & beri ruang di atas untuk tombol hamburger Streamlit */
+    [data-testid="stMainBlockContainer"] {
+        padding: 48px 14px 48px 14px !important;
+    }
+
+    /* Topbar menyesuaikan layar HP secara vertikal */
+    .v10-topbar {
+        padding: 10px 14px !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        font-size: 12px !important;
+    }
+
+    /* Kartu lebih rapat agar nyaman di-scroll di HP */
+    .v10-card {
+        padding: 14px 16px !important;
+        border-radius: 14px !important;
+    }
+
+    [data-testid="stMain"] [data-testid="stVerticalBlockBorderWrapper"] {
+        padding: 14px 14px !important;
+    }
+
+    /* Ukuran judul menyesuaikan layar HP */
+    [data-testid="stMain"] h2 {
+        font-size: 20px !important;
+        line-height: 1.25 !important;
+    }
+    [data-testid="stMain"] h3 {
+        font-size: 17px !important;
+    }
+
+    /* Perkecil sedikit tombol navigasi mobile agar muat rapi */
+    [data-testid="stMain"] button {
+        padding: 8px 10px !important;
+        font-size: 13px !important;
+    }
 }
 </style>
 """, unsafe_allow_html=True)
@@ -340,7 +368,7 @@ if not st.session_state.logged_in:
     with col_c:
         st.markdown("""
             <div class="v10-green-card" style="text-align:center;">
-                <img src="https://img.icons8.com/fluency/96/neighborhood.png" width="58">
+                <img src="https://img.icons8.com/fluency/96/neighborhood.png" width="54">
                 <h2 style="margin:8px 0 2px 0; color:white;">WargaSigap</h2>
                 <p style="margin:0; font-size:13px; color:#cde0da;">Sistem Koordinasi & Gotong Royong RT 04 / RW 02</p>
             </div>
@@ -386,7 +414,7 @@ if not st.session_state.logged_in:
                             st.error("Nomor WA tidak terdaftar atau PIN salah.")
 
 # ==============================================================================
-# HALAMAN 2: WORKSPACE UTAMA (ANTI-POTONG + FULL CANVAS V10)
+# HALAMAN 2: WORKSPACE UTAMA (DESKTOP & MOBILE READY)
 # ==============================================================================
 else:
     user = st.session_state.user_data
@@ -400,7 +428,7 @@ else:
         ("Kas & Iuran", "Kas & Iuran Warga", "https://img.icons8.com/fluency/48/money-bag.png")
     ]
 
-    # --- SIDEBAR HIJAU TUA HUTAN ---
+    # --- SIDEBAR HIJAU TUA HUTAN (UNTUK DESKTOP & DRAWER HP) ---
     with st.sidebar:
         st.markdown("""
             <div style="display:flex; align-items:center; gap:10px; padding:4px 4px 18px 4px;">
@@ -422,7 +450,7 @@ else:
                     st.session_state.active_menu = key_name
                     st.rerun()
 
-        st.markdown("<div style='height:32px;'></div>", unsafe_allow_html=True)
+        st.markdown("<div style='height:24px;'></div>", unsafe_allow_html=True)
 
         st.markdown("""
             <div style="background:rgba(255,255,255,0.1); border-radius:14px; padding:12px; margin-bottom:14px;">
@@ -456,16 +484,26 @@ else:
                 st.session_state.user_data = {}
                 st.rerun()
 
+    # --- NAVIGASI CEPAT DI ATAS (MEMUDAHKAN PENGGUNA HP TANPA BUKA SIDEBAR) ---
+    nav_cols = st.columns(5)
+    short_labels = ["Dashboard", "Jadwal", "Lapor", "Usulan", "Kas & Iuran"]
+    for idx, (key_name, _, _) in enumerate(nav_options):
+        with nav_cols[idx]:
+            btn_style = "primary" if active == key_name else "secondary"
+            if st.button(short_labels[idx], key=f"top_nav_{key_name}", type=btn_style):
+                st.session_state.active_menu = key_name
+                st.rerun()
+
     # --- TOP BAR PUTIH BERSIH ---
     st.markdown(f"""
         <div class="v10-topbar">
             <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:#2b3d37;">
                 <img src="https://img.icons8.com/fluency/48/calendar--v1.png" width="20">
-                <span>Selasa, 8 Desember 2026  |  <span style="color:#1b4d3e;">Papan Pengumuman Pos Ronda: Tersinkronisasi</span></span>
+                <span>Selasa, 8 Des 2026 • <span style="color:#1b4d3e;">Papan Pos Ronda: Sinkron</span></span>
             </div>
             <div style="display:flex; align-items:center; gap:6px; font-size:12px; color:#4c615a;">
                 <img src="https://img.icons8.com/fluency/48/verified-badge.png" width="18">
-                <span>Peran Anda: <b>{user['status']}</b></span>
+                <span>Warga: <b>{user['nama']} ({user['no_rumah']})</b></span>
             </div>
         </div>
     """, unsafe_allow_html=True)
@@ -479,17 +517,16 @@ else:
             st.markdown(f"""
                 <div style="font-size:11px; font-weight:700; color:#1b4d3e; letter-spacing:0.8px;">RINGKASAN LINGKUNGAN RT 04</div>
                 <h2 style="margin:2px 0 4px 0; font-weight:800; color:#122620;">Selamat Pagi, {user['nama']}</h2>
-                <p style="font-size:13px; color:#5c6f68; margin-bottom:14px;">
+                <p style="font-size:13px; color:#5c6f68; margin-bottom:10px;">
                     Ada 2 jadwal gotong royong minggu ini dan 1 laporan lingkungan menunggu tindak lanjut.
                 </p>
             """, unsafe_allow_html=True)
         with col_h2:
-            st.write("")
             if st.button("+ Buat Laporan / Usulan", type="primary", key="top_cta"):
                 st.session_state.active_menu = "Lapor Masalah"
                 st.rerun()
 
-        # BARIS 1: 4 KARTU METRIK DENGAN SPARKLINE SVG
+        # BARIS 1: 4 KARTU METRIK
         k1, k2, k3, k4 = st.columns(4)
         with k1:
             st.markdown("""
@@ -498,8 +535,8 @@ else:
                         <img src="https://img.icons8.com/fluency/48/money-bag.png" width="20"> Saldo Kas RT 04
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:flex-end; margin:6px 0;">
-                        <span style="font-size:24px; font-weight:800; color:#122620;">Rp 4,89 Jt</span>
-                        <svg width="70" height="28"><path class="spark-anim" d="M2 24 Q 18 20, 35 12 T 68 4" fill="none" stroke="#1b4d3e" stroke-width="2.5"/></svg>
+                        <span style="font-size:22px; font-weight:800; color:#122620;">Rp 4,89 Jt</span>
+                        <svg width="65" height="26"><path class="spark-anim" d="M2 24 Q 18 20, 35 12 T 63 4" fill="none" stroke="#1b4d3e" stroke-width="2.5"/></svg>
                     </div>
                     <span class="badge-up">+12.4%</span> <span style="font-size:11px; color:#7a8c86;">dari bulan lalu</span>
                 </div>
@@ -512,8 +549,8 @@ else:
                         <img src="https://img.icons8.com/fluency/48/handshake.png" width="20"> Partisipasi Bakti
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:flex-end; margin:6px 0;">
-                        <span style="font-size:24px; font-weight:800; color:#122620;">76%</span>
-                        <svg width="70" height="28"><path class="spark-anim" d="M2 22 Q 22 14, 38 16 T 68 5" fill="none" stroke="#1b4d3e" stroke-width="2.5"/></svg>
+                        <span style="font-size:22px; font-weight:800; color:#122620;">76%</span>
+                        <svg width="65" height="26"><path class="spark-anim" d="M2 22 Q 22 14, 38 16 T 63 5" fill="none" stroke="#1b4d3e" stroke-width="2.5"/></svg>
                     </div>
                     <span class="badge-up">+8.2%</span> <span style="font-size:11px; color:#7a8c86;">tenaga, konsumsi & alat</span>
                 </div>
@@ -526,8 +563,8 @@ else:
                         <img src="https://img.icons8.com/fluency/48/ok.png" width="20"> Laporan Selesai
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:flex-end; margin:6px 0;">
-                        <span style="font-size:24px; font-weight:800; color:#122620;">85.0%</span>
-                        <svg width="70" height="28"><path class="spark-anim" d="M2 20 Q 20 25, 40 12 T 68 6" fill="none" stroke="#1b4d3e" stroke-width="2.5"/></svg>
+                        <span style="font-size:22px; font-weight:800; color:#122620;">85.0%</span>
+                        <svg width="65" height="26"><path class="spark-anim" d="M2 20 Q 20 25, 40 12 T 63 6" fill="none" stroke="#1b4d3e" stroke-width="2.5"/></svg>
                     </div>
                     <span class="badge-up">+3.1 pts</span> <span style="font-size:11px; color:#7a8c86;">respon cepat pengurus</span>
                 </div>
@@ -540,8 +577,8 @@ else:
                         <img src="https://img.icons8.com/fluency/48/conference-call.png" width="20"> Warga Terdaftar
                     </div>
                     <div style="display:flex; justify-content:space-between; align-items:flex-end; margin:6px 0;">
-                        <span style="font-size:24px; font-weight:800; color:#122620;">64 KK</span>
-                        <svg width="70" height="28"><path class="spark-anim" d="M2 25 Q 25 18, 45 10 T 68 4" fill="none" stroke="#1b4d3e" stroke-width="2.5"/></svg>
+                        <span style="font-size:22px; font-weight:800; color:#122620;">64 KK</span>
+                        <svg width="65" height="26"><path class="spark-anim" d="M2 25 Q 25 18, 45 10 T 63 4" fill="none" stroke="#1b4d3e" stroke-width="2.5"/></svg>
                     </div>
                     <span class="badge-up">+4 KK</span> <span style="font-size:11px; color:#7a8c86;">termasuk data papan fisik</span>
                 </div>
@@ -552,10 +589,10 @@ else:
         with a1:
             st.markdown("""
                 <div class="v10-card" style="padding:14px;">
-                    <div style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#122620;">
+                    <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:#122620;">
                         <img src="https://img.icons8.com/fluency/48/broom.png" width="22"> Kerja Bakti Minggu
                     </div>
-                    <div style="font-size:11px; color:#5c6f68; margin:4px 0;">18 warga siap • Pilih peran Anda</div>
+                    <div style="font-size:12px; color:#5c6f68; margin-top:4px;">18 warga siap • Pilih peran Anda</div>
                 </div>
             """, unsafe_allow_html=True)
             if st.button("Pilih Peran Bakti", key="act_1"):
@@ -565,10 +602,10 @@ else:
         with a2:
             st.markdown("""
                 <div class="v10-card" style="padding:14px;">
-                    <div style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#122620;">
+                    <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:#122620;">
                         <img src="https://img.icons8.com/fluency/48/idea.png" width="22"> 2 Usulan Musyawarah
                     </div>
-                    <div style="font-size:11px; color:#5c6f68; margin:4px 0;">43 total dukungan warga</div>
+                    <div style="font-size:12px; color:#5c6f68; margin-top:4px;">43 total dukungan warga</div>
                 </div>
             """, unsafe_allow_html=True)
             if st.button("Dukung Usulan", key="act_2"):
@@ -578,10 +615,10 @@ else:
         with a3:
             st.markdown("""
                 <div class="v10-card" style="padding:14px;">
-                    <div style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#122620;">
+                    <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:#122620;">
                         <img src="https://img.icons8.com/fluency/48/siren.png" width="22"> 1 Laporan Menunggu
                     </div>
-                    <div style="font-size:11px; color:#5c6f68; margin:4px 0;">Tutup gorong-gorong retak</div>
+                    <div style="font-size:12px; color:#5c6f68; margin-top:4px;">Tutup gorong-gorong retak</div>
                 </div>
             """, unsafe_allow_html=True)
             if st.button("Pantau Laporan", key="act_3"):
@@ -591,10 +628,10 @@ else:
         with a4:
             st.markdown("""
                 <div class="v10-card" style="padding:14px;">
-                    <div style="display:flex; align-items:center; gap:8px; font-size:12px; font-weight:700; color:#b06000;">
+                    <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:#b06000;">
                         <img src="https://img.icons8.com/fluency/48/qr-code.png" width="22"> Iuran Des: Belum Lunas
                     </div>
-                    <div style="font-size:11px; color:#5c6f68; margin:4px 0;">Privasi tunggakan terjaga</div>
+                    <div style="font-size:12px; color:#5c6f68; margin-top:4px;">Privasi tunggakan terjaga</div>
                 </div>
             """, unsafe_allow_html=True)
             if st.button("Bayar via QRIS", key="act_4", type="primary"):
@@ -606,14 +643,14 @@ else:
         with g_left:
             st.markdown("""
                 <div class="v10-card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
                         <div>
                             <div style="font-weight:700; font-size:15px; color:#122620;">Kas Masuk vs Target Iuran Bulanan</div>
                             <div style="font-size:12px; color:#5c6f68;">Transparansi pemasukan kas RT 04 semester berjalan</div>
                         </div>
                         <span class="badge-up">Terbuka untuk Warga</span>
                     </div>
-                    <svg viewBox="0 0 500 130" width="100%" height="145">
+                    <svg viewBox="0 0 500 130" width="100%" preserveAspectRatio="xMidYMid meet">
                         <defs>
                             <linearGradient id="gradGreen" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-color="#1b4d3e" stop-opacity="0.35"/>
@@ -626,12 +663,12 @@ else:
                         <path d="M 10 105 C 90 95, 160 85, 240 60 C 320 35, 400 28, 490 15 L 490 115 L 10 115 Z" fill="url(#gradGreen)"/>
                         <path class="spark-anim" d="M 10 105 C 90 95, 160 85, 240 60 C 320 35, 400 28, 490 15" fill="none" stroke="#1b4d3e" stroke-width="3"/>
                         <path d="M 10 95 L 490 35" fill="none" stroke="#9eb3ac" stroke-width="1.5" stroke-dasharray="5,5"/>
-                        <text x="10" y="128" font-size="10" fill="#7a8c86">Jul</text>
-                        <text x="105" y="128" font-size="10" fill="#7a8c86">Agu</text>
-                        <text x="200" y="128" font-size="10" fill="#7a8c86">Sep</text>
-                        <text x="295" y="128" font-size="10" fill="#7a8c86">Okt</text>
-                        <text x="390" y="128" font-size="10" fill="#7a8c86">Nov</text>
-                        <text x="470" y="128" font-size="10" fill="#1b4d3e" font-weight="bold">Des</text>
+                        <text x="10" y="128" font-size="11" fill="#7a8c86">Jul</text>
+                        <text x="105" y="128" font-size="11" fill="#7a8c86">Agu</text>
+                        <text x="200" y="128" font-size="11" fill="#7a8c86">Sep</text>
+                        <text x="295" y="128" font-size="11" fill="#7a8c86">Okt</text>
+                        <text x="390" y="128" font-size="11" fill="#7a8c86">Nov</text>
+                        <text x="470" y="128" font-size="11" fill="#1b4d3e" font-weight="bold">Des</text>
                     </svg>
                 </div>
             """, unsafe_allow_html=True)
@@ -671,7 +708,7 @@ else:
             <div style="font-size:11px; font-weight:700; color:#1b4d3e;">BUDAYA ADAPTIF & GOTONG ROYONG</div>
             <h2 style="margin:2px 0 4px 0; font-weight:800; color:#122620;">Jadwal Kegiatan & Pemilihan Peran</h2>
             <p style="font-size:13px; color:#5c6f68; margin-bottom:14px;">
-                Aplikasi membantu pembagian peran agar warga yang berhalangan kerja fisik tetap dapat berkontribusi.
+                Pembagian peran agar warga yang berhalangan kerja fisik tetap dapat berkontribusi.
             </p>
         """, unsafe_allow_html=True)
 
@@ -679,7 +716,7 @@ else:
 
         with col_list:
             with st.container(border=True):
-                st.markdown("#### Daftar Agenda & Kebutuhan Peran Minggu Ini")
+                st.markdown("#### Daftar Agenda & Kebutuhan Peran")
                 
                 agenda_items = [
                     ("Kerja Bakti Saluran Air Gang Melati", "Minggu, 13 Des • 07.00 WIB • Butuh Tenaga, Konsumsi & Alat", "Prioritas", "badge-high", "https://img.icons8.com/fluency/48/broom.png"),
@@ -688,11 +725,11 @@ else:
                 ]
                 for judul, sub, tag, badge_cls, ico in agenda_items:
                     st.markdown(f"""
-                        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #edf2f0;">
-                            <div style="display:flex; align-items:center; gap:12px;">
-                                <img src="{ico}" width="32">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; padding:12px 0; border-bottom:1px solid #edf2f0;">
+                            <div style="display:flex; align-items:flex-start; gap:10px;">
+                                <img src="{ico}" width="28" style="margin-top:2px;">
                                 <div>
-                                    <div style="font-weight:700; font-size:14px; color:#122620;">{judul}</div>
+                                    <div style="font-weight:700; font-size:13.5px; color:#122620;">{judul}</div>
                                     <div style="font-size:12px; color:#5c6f68;">{sub}</div>
                                 </div>
                             </div>
@@ -705,7 +742,7 @@ else:
                 peran = st.radio(
                     "Pilih bentuk kontribusi Anda pada Kerja Bakti Minggu ini:",
                     [
-                        "Tenaga Fisik (Bersih-bersih saluran air & pemangkasan pohon)",
+                        "Tenaga Fisik (Bersih-bersih saluran air & pangkas pohon)",
                         "Konsumsi (Sediakan air mineral, gorengan, atau teh hangat)",
                         "Pinjamkan Alat (Cangkul, sapu lidi, gerobak dorong, tangga)",
                         "Dokumentasi & Papan Fisik (Karang Taruna)"
@@ -717,8 +754,8 @@ else:
         with col_side:
             st.markdown("""
                 <div class="v10-card" style="display:flex; align-items:center; gap:14px;">
-                    <div style="width:64px; height:64px; border-radius:50%; background:conic-gradient(#1b4d3e 0% 75%, #e6ece9 75% 100%); display:flex; align-items:center; justify-content:center;">
-                        <div style="width:48px; height:48px; border-radius:50%; background:white; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; color:#122620;">75%</div>
+                    <div style="width:60px; height:60px; min-width:60px; border-radius:50%; background:conic-gradient(#1b4d3e 0% 75%, #e6ece9 75% 100%); display:flex; align-items:center; justify-content:center;">
+                        <div style="width:44px; height:44px; border-radius:50%; background:white; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; color:#122620;">75%</div>
                     </div>
                     <div>
                         <div style="font-weight:700; font-size:14px; color:#122620;">Progres Kesiapan</div>
@@ -773,11 +810,11 @@ else:
                 ]
                 for title, desc, st_lbl, b_cls, ico in laporan_data:
                     st.markdown(f"""
-                        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid #edf2f0;">
-                            <div style="display:flex; align-items:center; gap:12px;">
-                                <img src="{ico}" width="30">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; padding:12px 0; border-bottom:1px solid #edf2f0;">
+                            <div style="display:flex; align-items:flex-start; gap:10px;">
+                                <img src="{ico}" width="28" style="margin-top:2px;">
                                 <div>
-                                    <div style="font-weight:700; font-size:14px; color:#122620;">{title}</div>
+                                    <div style="font-weight:700; font-size:13.5px; color:#122620;">{title}</div>
                                     <div style="font-size:12px; color:#5c6f68;">{desc}</div>
                                 </div>
                             </div>
@@ -810,10 +847,10 @@ else:
             u1, u2 = st.columns([4, 1])
             with u1:
                 st.markdown("""
-                    <div style="display:flex; align-items:center; gap:12px;">
-                        <img src="https://img.icons8.com/fluency/48/idea.png" width="30">
+                    <div style="display:flex; align-items:flex-start; gap:10px; margin-bottom:6px;">
+                        <img src="https://img.icons8.com/fluency/48/idea.png" width="28">
                         <div>
-                            <b style="color:#122620;">1. Pemasangan Cermin Cembung di Tikungan Pos Ronda</b><br>
+                            <b style="color:#122620; font-size:13.5px;">1. Pemasangan Cermin Cembung di Tikungan Pos Ronda</b><br>
                             <span style='font-size:12px; color:#5c6f68;'>Pengusul: Pak Adi • Status: Masuk Agenda Rapat Sabtu</span>
                         </div>
                     </div>
@@ -827,10 +864,10 @@ else:
             u3, u4 = st.columns([4, 1])
             with u3:
                 st.markdown("""
-                    <div style="display:flex; align-items:center; gap:12px;">
-                        <img src="https://img.icons8.com/fluency/48/recycle-sign.png" width="30">
+                    <div style="display:flex; align-items:flex-start; gap:10px; margin-bottom:6px;">
+                        <img src="https://img.icons8.com/fluency/48/recycle-sign.png" width="28">
                         <div>
-                            <b style="color:#122620;">2. Bank Sampah Anorganik Dikelola Karang Taruna</b><br>
+                            <b style="color:#122620; font-size:13.5px;">2. Bank Sampah Anorganik Dikelola Karang Taruna</b><br>
                             <span style='font-size:12px; color:#5c6f68;'>Pengusul: Aisyah • Status: Diskusi Warga</span>
                         </div>
                     </div>
@@ -856,12 +893,12 @@ else:
                     <div style="font-weight:700; font-size:15px; margin-bottom:4px; color:#122620;">Pemasukan vs Pengeluaran Kas (6 Bulan)</div>
                     <div style="font-size:12px; color:#5c6f68; margin-bottom:14px;">Hijau tua: Pemasukan Iuran • Hijau muda: Pengeluaran Operasional</div>
                     <div style="display:flex; align-items:flex-end; justify-content:space-around; height:120px; border-bottom:1px solid #e6ece9; padding-bottom:6px;">
-                        <div style="display:flex; gap:4px; align-items:flex-end;"><div class="bar-anim" style="width:14px; height:70px; background:#1b4d3e; border-radius:4px;"></div><div class="bar-anim" style="width:14px; height:40px; background:#81c784; border-radius:4px;"></div></div>
-                        <div style="display:flex; gap:4px; align-items:flex-end;"><div class="bar-anim" style="width:14px; height:85px; background:#1b4d3e; border-radius:4px;"></div><div class="bar-anim" style="width:14px; height:35px; background:#81c784; border-radius:4px;"></div></div>
-                        <div style="display:flex; gap:4px; align-items:flex-end;"><div class="bar-anim" style="width:14px; height:65px; background:#1b4d3e; border-radius:4px;"></div><div class="bar-anim" style="width:14px; height:50px; background:#81c784; border-radius:4px;"></div></div>
-                        <div style="display:flex; gap:4px; align-items:flex-end;"><div class="bar-anim" style="width:14px; height:95px; background:#1b4d3e; border-radius:4px;"></div><div class="bar-anim" style="width:14px; height:45px; background:#81c784; border-radius:4px;"></div></div>
-                        <div style="display:flex; gap:4px; align-items:flex-end;"><div class="bar-anim" style="width:14px; height:105px; background:#1b4d3e; border-radius:4px;"></div><div class="bar-anim" style="width:14px; height:38px; background:#81c784; border-radius:4px;"></div></div>
-                        <div style="display:flex; gap:4px; align-items:flex-end;"><div class="bar-anim" style="width:14px; height:110px; background:#1b4d3e; border-radius:4px;"></div><div class="bar-anim" style="width:14px; height:42px; background:#81c784; border-radius:4px;"></div></div>
+                        <div style="display:flex; gap:4px; align-items:flex-end;"><div class="bar-anim" style="width:12px; height:70px; background:#1b4d3e; border-radius:4px;"></div><div class="bar-anim" style="width:12px; height:40px; background:#81c784; border-radius:4px;"></div></div>
+                        <div style="display:flex; gap:4px; align-items:flex-end;"><div class="bar-anim" style="width:12px; height:85px; background:#1b4d3e; border-radius:4px;"></div><div class="bar-anim" style="width:12px; height:35px; background:#81c784; border-radius:4px;"></div></div>
+                        <div style="display:flex; gap:4px; align-items:flex-end;"><div class="bar-anim" style="width:12px; height:65px; background:#1b4d3e; border-radius:4px;"></div><div class="bar-anim" style="width:12px; height:50px; background:#81c784; border-radius:4px;"></div></div>
+                        <div style="display:flex; gap:4px; align-items:flex-end;"><div class="bar-anim" style="width:12px; height:95px; background:#1b4d3e; border-radius:4px;"></div><div class="bar-anim" style="width:12px; height:45px; background:#81c784; border-radius:4px;"></div></div>
+                        <div style="display:flex; gap:4px; align-items:flex-end;"><div class="bar-anim" style="width:12px; height:105px; background:#1b4d3e; border-radius:4px;"></div><div class="bar-anim" style="width:12px; height:38px; background:#81c784; border-radius:4px;"></div></div>
+                        <div style="display:flex; gap:4px; align-items:flex-end;"><div class="bar-anim" style="width:12px; height:110px; background:#1b4d3e; border-radius:4px;"></div><div class="bar-anim" style="width:12px; height:42px; background:#81c784; border-radius:4px;"></div></div>
                     </div>
                 </div>
             """, unsafe_allow_html=True)
@@ -870,10 +907,10 @@ else:
             st.markdown("""
                 <div class="v10-card">
                     <div style="font-weight:700; font-size:15px; margin-bottom:10px; color:#122620;">Alokasi Penggunaan Kas</div>
-                    <div style="display:flex; align-items:center; gap:16px;">
+                    <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
                         <div class="donut-v10">
                             <div class="donut-v10-inner">
-                                <span style="font-size:16px; font-weight:800; color:#122620;">100%</span>
+                                <span style="font-size:15px; font-weight:800; color:#122620;">100%</span>
                                 <span style="font-size:9px; color:#5c6f68;">Terbuka</span>
                             </div>
                         </div>
